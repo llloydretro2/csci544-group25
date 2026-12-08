@@ -1,0 +1,43 @@
+#!/bin/bash
+# One-time setup: a separate conda env "vllm" for the CSCI 544 project.
+# Kept apart from the CSCI 566 "torch" env so neither breaks the other.
+# Installing needs no GPU, so this runs on a CPU node (login nodes are for small tasks only).
+#
+#   sbatch setup_vllm.job          → output in setup_vllm-<jobid>.out
+
+#SBATCH --job-name=setup_vllm
+#SBATCH --account=xiangren_1987
+#SBATCH --partition=main
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --time=03:00:00
+#SBATCH --output=setup_vllm-%j.out
+
+set -euo pipefail
+
+module purge
+module load conda
+source "$(conda info --base)/etc/profile.d/conda.sh"
+
+# pip and HuggingFace caches go to scratch, not the 100 GiB home quota
+export PIP_CACHE_DIR=/scratch1/$USER/.cache/pip
+mkdir -p "$PIP_CACHE_DIR"
+
+if ! conda env list | grep -q "^vllm "; then
+    conda create -y -n vllm python=3.11
+fi
+conda activate vllm
+
+# vLLM pulls in a matching PyTorch build; pandas for the data, nothing else needed.
+# uv instead of pip: pip spent 50+ minutes just resolving vLLM's dependency tree on CARC;
+# uv resolves in parallel and finishes in minutes. Its cache also lives on scratch.
+export UV_CACHE_DIR=/scratch1/$USER/.cache/uv
+export UV_HTTP_TIMEOUT=120
+mkdir -p "$UV_CACHE_DIR"
+pip install --timeout 60 --retries 10 --progress-bar off uv
+uv pip install --python "$(which python)" vllm pandas
+
+python -c "import vllm, torch; print('vllm', vllm.__version__, '| torch', torch.__version__, '| cuda build', torch.version.cuda)"
+echo "setup done"

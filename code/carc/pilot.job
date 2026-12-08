@@ -1,0 +1,41 @@
+#!/bin/bash
+# Pilot for Direction 2: run 50 tweets through three ways of measuring disagreement
+# (single call, 3 independent samples, bull/bear/judge debate) with a local 7B model.
+#
+#   sbatch pilot.job               → output in pilot-<jobid>.out, results in $OUT
+#
+# GPU: the installed PyTorch is a CUDA 13 build, which drops P100 and V100; bf16 also needs Ampere or newer.
+# So take any one of A40 / L40S / A100 — whichever frees up first — via the node feature constraint.
+# Never a bare "gpu:1" without the constraint: that usually lands on a P100.
+
+#SBATCH --job-name=pilot_debate
+#SBATCH --account=xiangren_1987
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:1
+#SBATCH --constraint=a40|l40s|a100
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
+#SBATCH --time=01:00:00
+#SBATCH --output=pilot-%j.out
+
+set -euo pipefail
+
+module purge
+module load conda
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vllm
+
+export HF_HOME=/scratch1/$USER/.cache/huggingface
+# FlashInfer's sampler JIT-compiles a CUDA kernel at start-up and needs nvcc, which CARC nodes don't have
+# on the default path; vLLM's PyTorch sampler gives the same results without compiling anything.
+export VLLM_USE_FLASHINFER_SAMPLER=0
+OUT=/scratch1/$USER/csci544/pilot
+mkdir -p "$OUT"
+
+nvidia-smi --query-gpu=name,memory.total --format=csv
+python "$HOME/csci544/pilot_debate.py" \
+    --model Qwen/Qwen2.5-7B-Instruct \
+    --n-tweets 50 \
+    --out "$OUT"

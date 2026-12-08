@@ -1,0 +1,44 @@
+What the debate changes vs asking directly — EXPLORATORY, descriptive (E15 Top Companies outputs, no prices)
+6,285 stock-days; SPLIT and LEAN = mean of the two orders (E15 v1, seed 0); LEAN on −1…+1
+
+== B1. by the day's lean (no-debate LEAN)
+                      days  SPLIT debate  SPLIT direct  debate − direct  bull side concedes  bear side concedes
+strong bear (< −0.5)   200          0.34          0.73            -0.39                0.84                0.01
+bear (−0.5…−0.2)       599          0.47          0.61            -0.14                0.62                0.03
+neutral (|L| ≤ 0.2)   2869          0.38          0.42            -0.03                0.17                0.43
+bull (0.2…0.5)        2476          0.21          0.34            -0.13                0.01                0.72
+strong bull (> 0.5)    141          0.10          0.30            -0.20                0.01                0.70
+
+== B2. by STANCE (share of the 30 tweets that take a side; definition: nobody takes a side → SPLIT 0)
+                      days  SPLIT debate  SPLIT direct  debate − direct  bull side concedes  bear side concedes
+STANCE ≤ 0.15         1372          0.17          0.27            -0.09                0.12                0.66
+0.15 < STANCE ≤ 0.30  1498          0.30          0.38            -0.08                0.12                0.57
+0.30 < STANCE ≤ 0.45  3030          0.37          0.46            -0.09                0.19                0.41
+STANCE > 0.45          385          0.42          0.65            -0.24                0.34                0.28
+
+== B3. what each SPLIT tracks: OLS, ticker fixed effects, standardized predictors (coef = change per 1 SD)
+   SPLIT debate     R² beyond ticker 0.44: L_dir -0.046, absL -0.064, STANCE +0.056, bull concedes -0.114, bear concedes -0.150
+   SPLIT direct     R² beyond ticker 0.52: L_dir -0.063, absL +0.003, STANCE +0.058, bull concedes -0.018, bear concedes -0.035
+   debate − direct  R² beyond ticker 0.31: L_dir +0.017, absL -0.067, STANCE -0.001, bull concedes -0.096, bear concedes -0.115
+   (LEAN, |LEAN|, STANCE per 1 SD; concession flags = difference when that side concedes)
+
+== B4. where the debate loses stability: seed 0 vs seed 2, one order each (Spearman across days)
+   all days                                     n 6,282  debate 0.53 [0.51, 0.55]  direct 0.70 [0.68, 0.71]  mean |Δ| debate 0.160 direct 0.085
+   concession status differs between the two samples on 39% of days
+   same concession status in both samples       n 3,812  debate 0.60 [0.58, 0.62]  direct 0.72 [0.70, 0.73]  mean |Δ| debate 0.119 direct 0.079
+   concession status flips between samples      n 2,470  debate 0.38 [0.35, 0.42]  direct 0.67 [0.64, 0.69]  mean |Δ| debate 0.222 direct 0.094
+   STANCE tercile low                           n 2,094  debate 0.35 [0.31, 0.38]  direct 0.38 [0.34, 0.42]  mean |Δ| debate 0.123 direct 0.071
+   STANCE tercile mid                           n 2,094  debate 0.39 [0.35, 0.43]  direct 0.48 [0.44, 0.51]  mean |Δ| debate 0.164 direct 0.089
+   STANCE tercile high                          n 2,094  debate 0.46 [0.42, 0.49]  direct 0.69 [0.67, 0.72]  mean |Δ| debate 0.192 direct 0.096
+   |LEAN| tercile low                           n 2,094  debate 0.48 [0.45, 0.52]  direct 0.68 [0.65, 0.71]  mean |Δ| debate 0.175 direct 0.083
+   |LEAN| tercile mid                           n 2,094  debate 0.53 [0.50, 0.56]  direct 0.70 [0.67, 0.72]  mean |Δ| debate 0.156 direct 0.081
+   |LEAN| tercile high                          n 2,094  debate 0.52 [0.49, 0.55]  direct 0.71 [0.68, 0.73]  mean |Δ| debate 0.149 direct 0.092
+
+== B5. the 40 H2c days: what the raters' 'Divided' (3-rater mean) tracks (Spearman; descriptive, ICC 0.35)
+   (SPLIT = one order, bull first / oldest first, the reading rq1.txt's pre-registered H2c comparison used)
+   human Divided vs STANCE (model)       ρ -0.21
+   human Divided vs |LEAN| (no debate)   ρ -0.46
+   human Divided vs LEAN (no debate)     ρ +0.16
+   human Divided vs SPLIT debate         ρ +0.55
+   human Divided vs SPLIT direct         ρ -0.19
+   human Divided when a debate side concedes 0.34 (n 29) vs not 0.43 (n 11)

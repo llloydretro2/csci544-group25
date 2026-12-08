@@ -1,0 +1,27 @@
+COST vs RELIABILITY of SPLIT (measurement only; no prices read)
+
+== tokens per call (E15 v1 records, prompt + completion as reported by Ollama)
+  bull case 1493, bear case 1477, judge 1650, plain question 1382
+  one SPLIT reading: debate 4621 tokens (3 calls), plain 1382 tokens (1 call) → debate costs 3.3× the tokens of plain
+
+== E15: test–retest between two independent 30-tweet samples, same orders (6282 days)
+  debate, bull-first   (seed 0 vs 2)  0.53 [0.51, 0.55]
+  plain, oldest-first  (seed 0 vs 2)  0.70 [0.68, 0.71]
+  debate, bear-first   (seed 0 vs 3)  0.44 [0.42, 0.46]
+  plain, newest-first  (seed 0 vs 3)  0.69 [0.68, 0.71]
+  by ticker (debate 0v2 / plain 0v2): AAPL 0.34/0.39  AMZN 0.37/0.40  GOOGL 0.30/0.38  MSFT 0.47/0.46  TSLA 0.21/0.56
+  same sample, two orders: debate 0.88, plain 0.87
+  within ticker (demeaned): debate bull-first 0.30, bear-first 0.27; plain oldest-first 0.43, newest-first 0.43
+  abnormal, as in the regressions: debate bull-first 0.24, bear-first 0.21; plain oldest-first 0.33, newest-first 0.32
+  Spearman–Brown from the abnormal single-sample debate retest 0.24: two orders of one sample ≈ v1, three samples ≈ 0.49 (v2) — the E15 power analysis assumed 0.58 and 0.83
+  debate vs plain, same sample and order: 0.74
+
+== E14 evaluation days (equinxx, 100 days, 77 TSLA): one order per sample, m samples per set
+  measure     m  calls  tokens  retest [95% CI]
+  debate      1      3    4621  0.63 [0.48, 0.74]
+  debate      2      6    9241  0.76 [0.65, 0.84]
+  debate      3      9   13862  0.83 [0.76, 0.88]
+  plain       1      1    1382  0.54 [0.35, 0.68]
+  plain       2      2    2765  0.61 [0.44, 0.75]
+  plain       3      3    4147  0.66 [0.49, 0.79]
+  at matched calls: debate m = 1 (3 calls) vs plain m = 3 (3 calls) → 0.63 vs 0.66

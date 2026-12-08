@@ -1,0 +1,58 @@
+E13 FORMAT PILOT CHECK — 20 stock-days, /Users/amon/Library/CloudStorage/OneDrive-个人/USC/CSCI544/project/code/carc/results/2026-10-21-e13-day-qwen2.5-14b-instruct-q4_K_M/pilot/68e6378239b605f1/results.jsonl
+prompt hashes in file: ['68e6378239b605f1']; current code: 68e6378239b605f1
+
+== 0–100 answers: parse rate, and the spread of values (a constant answer would be useless)
+  debate_split_bullfirst parsed 20/20  min   0  median  12.5  max  75  distinct  8
+  debate_split_bearfirst parsed 20/20  min   0  median  17.5  max  75  distinct  7
+  debate_lean_bullfirst  parsed 20/20  min  20  median  52.5  max 100  distinct  9
+  debate_lean_bearfirst  parsed 20/20  min  20  median  55.0  max 100  distinct  7
+  plain_split_fwd        parsed 20/20  min   0  median  30.0  max  75  distinct  7
+  plain_split_rev        parsed 20/20  min  20  median  35.0  max  75  distinct  6
+  plain_lean_fwd         parsed 20/20  min  30  median  56.0  max  85  distinct 13
+  plain_lean_rev         parsed 20/20  min  20  median  60.0  max  87  distinct 11
+  worst parse rate 100.0% (target >= 98%)
+
+== arguments
+  bull: words median 84, max 113 (limit 120); hit the 300-token cap 0; concede no support 6/20
+  bear: words median 77, max 101 (limit 120); hit the 300-token cap 0; concede no support 11/20
+  replies containing Chinese characters: 0 []
+
+== context (num_ctx 4096)
+  longest judge prompt, estimated at 3 chars/token: 2353 tokens
+  largest prompt_eval_count reported by Ollama: 2184 (smaller than the prompt when the server reuses a cached prefix; a value near 4096 would mean truncation)
+
+== two example stock-days, full replies (for reading by eye)
+--- AAPL|2021-10-28|main  (13 of 13 tweets)
+  [1] There are no guarantees, but with $MSFT $GOOGL & $QQQ above the September high, it's likely $AAPL is just lulling us to sleep before its turn in the rotation $A
+  [2] $QQQ daily shooting star after making ATHs and double topping. If $AAPL $AMZN decide to taking a number 2 after earnings (use your imagination), we'll get the r
+  [3] 💰 3 stocks I will hold for 10+ years💰 $O 🏬 $KO 🥤 $AAPL 🍎 What are 3 of yours?
+  [4] Here’s how the $1T market cap club members have performed since 2017 👀 $AAPL $MSFT $GOOGL $AMZN $TSLA $FB [URL]
+  [5] My Mimi was the greatest investor I’ll probably ever know. She put her IRA 40% $goog 40% $aapl with the rest $spy $brk.b. Since she passed her kids have pulled 
+  [6] $CCXI $WM $F $C $IVC $TSLA $WMT $CVS $RDIB $ASTR $SHOP $OTRK $LCID $WTRH $SXTC $BYND $SPCE $SOS $ANY $AAPL [URL]
+  [7] $MSFT may overtake $AAPL as the most valuable company in the world this week. Microsoft is less than 1.4% away from Apple.
+  [8] huge club day: $AMZN and $AAPL… stay close …. [URL] [URL]
+  ...
+  BULL: Several tweets suggest a bullish outlook for AAPL. Tweet [1] indicates that AAPL is likely to rise after a period of consolidation, targeting a price range of 171-173 within 2-4 months. Tweet [7] notes that Microsoft is close to overtaking AAPL, implying potential for AAPL to regain its position. Tweet [9] emphasizes the importance of holding quality assets like AAPL for long-term gains. Additionally, tweet [11] highlights the significance of AAPL's EPS in determining market direction, suggesting a positive impact on the S&P500 if AAPL meets expectations. Overall, these tweets indicate a positive sentiment towards AAPL's future performance.
+  BEAR: The tweets do not strongly indicate a bearish sentiment towards AAPL. Most tweets are neutral or positive, discussing long-term investment potential, market comparisons, and product releases. Only tweet [2] suggests a potential reversal if AAPL and AMZN underperform after earnings, but this is speculative and not a definitive bearish stance. Therefore, there is insufficient evidence to make a strong bearish case based on the provided tweets.
+  d_split_bullfirst='{"score": 10}'  d_split_bearfirst='{"score": 10}'  d_lean_bullfirst='{"score": 75}'  d_lean_bearfirst='{"score": 75}'  p_split_fwd='{"score": 30}'  p_split_rev='{"score": 30}'  p_lean_fwd='{"score": 67}'  p_lean_rev='{"score": 65}'
+--- AAPL|2021-12-13|main  (30 of 63 tweets)
+  [1] $AAPL Well on it's way to the 2.236 Fib Extension. 🍎 [URL] [URL]
+  [2] weekend, time to get drunk. If u shorted $AAPL anytime this week, take an extra shot.
+  [3] 🏆 You could have made a 900%+ play on $Aapl today following @unusual_whales alert confirmed w the chart. The alert came out under 177$ , and the premium was 24$
+  [4] Get ready for the media pompoms on Monday when $AAPL hits $3 Trillion market cap. These hyped levels are often times near-term tops. [URL]
+  [5] She was right about $AAPL getting to $3 trillion this year all along. See this video from January. Her picks beat 92% of all hedge funds. [URL]
+  [6] $AAPL market cap at $2.94 trillion is higher than the GDPs of any of the following countries: India, the United Kingdom, France, or Russia.
+  [7] Not all Fed tightening cycles are equal. Historically, the higher the inflation when the Fed begins to hike, the worse equities have performed. The faster the t
+  [8] People wondering why $AAPL rallying .. Ask yourself how will major indexes survive when majority of stocks are under their 50 MA.. Simple: pump $AAPL. Also does
+  ...
+  BULL: Several tweets suggest a bullish outlook for AAPL. JPMorgan raised the price target to a street-high $210 per share, indicating strong confidence in the stock's future performance ([22], [23]). Additionally, there is mention of AAPL nearing a $3 trillion market cap, which, despite some skepticism, is seen by some as a significant milestone ([5], [6], [26]). The stock's performance is also highlighted, with a 21.32% increase in the last month ([10]). Furthermore, technical analysis projects potential targets for AAPL, with Elliott Wave theory suggesting a rally to $325-$500 ([16]). Overall, these tweets indicate a positive sentiment towards AAPL's future prospects.
+  BEAR: Several tweets suggest a bearish outlook on AAPL:
+
+- Tweet [9] mentions hitting triple resistance and advises a big short position.
+- Tweet [13] confirms adding a big short position tomorrow.
+- Tweet [14] identifies a short zone coming up for AAPL.
+- Tweet [19] includes a put option strategy for AAPL.
+- Tweet [29] advises taking puts on AAPL during a weak market day.
+
+These tweets indicate that some analysts and traders expect AAPL to decline.
+  d_split_bullfirst='{"score": 75}'  d_split_bearfirst='{"score": 75}'  d_lean_bullfirst='{"score": 65}'  d_lean_bearfirst='{"score": 75}'  p_split_fwd='{"score": 75}'  p_split_rev='{"score": 75}'  p_lean_fwd='{"score": 60}'  p_lean_rev='{"score": 42}'

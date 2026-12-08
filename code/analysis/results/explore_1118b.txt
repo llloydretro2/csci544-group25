@@ -1,0 +1,58 @@
+Exploratory: 2026-11-18 extra runs (after the pre-registered tests; descriptive only)
+
+== A. Tweet-level arms on the 40 H2c days (1,200 tweets the raters read; same model, prompts, decoding as E11)
+   stance tweets: 148 of 1200 (12%); per day: median 3, range 0–13; days with 0 stance tweets 2, with ≥ 5: 12
+   (E11 on equinxx: 23% of tweets take a stance.) AF is undefined on a day with no counted side.
+   share of counted stance tweets called bullish: single call 84%; 3 personas 84%; debate (tweet level) 81%; 3 independent samples 84%
+   same side as the single call, per stance tweet: 3 personas 100%; debate (tweet level) 95%; 3 independent samples 100%  → where they agree on every tweet, their daily AF is identical
+   days with AF > 0 (at least one bullish AND one bearish tweet): single call 15; 3 personas 15; debate (tweet level) 18; 3 independent samples 15
+
+   -- all 40 days  (MAE = mean |measure − human| on 0–1, lower is closer; ρ = Spearman vs the 3-rater mean; n = days where the measure is defined)
+   measure                              n    Rater A MAE    Rater B MAE    Rater C MAE3-rater mean MAE  ρ vs mean    mean
+   AF single call                      38          0.424          0.321          0.475          0.401       0.04   0.346
+   AF 3 personas                       38          0.424          0.321          0.475          0.401       0.04   0.346
+   AF debate (tweet level)             37          0.431          0.346          0.508          0.425       0.04   0.437
+   AF 3 independent samples            38          0.424          0.321          0.475          0.401       0.04   0.346
+   spread 3 personas                   38          0.350          0.377          0.367          0.363       0.15   0.011
+   spread 3 independent samples        38          0.340          0.368          0.360          0.354       0.13   0.020
+   SPLIT debate (day level)            40          0.213          0.235          0.327          0.203       0.55   0.317
+   SPLIT no debate (day level)         40          0.344          0.342          0.438          0.309      -0.20   0.636
+   human vs another human             MAE 0.266, 0.284, 0.372; ρ 0.35, 0.22, -0.05
+
+   -- 20 contested days  (MAE = mean |measure − human| on 0–1, lower is closer; ρ = Spearman vs the 3-rater mean; n = days where the measure is defined)
+   measure                              n    Rater A MAE    Rater B MAE    Rater C MAE3-rater mean MAE  ρ vs mean    mean
+   AF single call                      20          0.405          0.342          0.472          0.401       0.37   0.540
+   AF 3 personas                       20          0.405          0.342          0.472          0.401       0.37   0.540
+   AF debate (tweet level)             19          0.481          0.407          0.494          0.459       0.27   0.636
+   AF 3 independent samples            20          0.405          0.342          0.472          0.401       0.37   0.540
+   spread 3 personas                   20          0.206          0.398          0.276          0.292       0.39   0.014
+   spread 3 independent samples        20          0.199          0.393          0.271          0.285       0.03   0.021
+   SPLIT debate (day level)            20          0.185          0.267          0.233          0.195       0.65   0.230
+   SPLIT no debate (day level)         20          0.538          0.404          0.494          0.463      -0.05   0.759
+   human vs another human             MAE 0.267, 0.193, 0.305; ρ 0.37, 0.12, 0.04
+
+   -- 20 random days  (MAE = mean |measure − human| on 0–1, lower is closer; ρ = Spearman vs the 3-rater mean; n = days where the measure is defined)
+   measure                              n    Rater A MAE    Rater B MAE    Rater C MAE3-rater mean MAE  ρ vs mean    mean
+   AF single call                      18          0.445          0.298          0.479          0.401       0.17   0.132
+   AF 3 personas                       18          0.445          0.298          0.479          0.401       0.17   0.132
+   AF debate (tweet level)             18          0.379          0.282          0.523          0.388       0.22   0.226
+   AF 3 independent samples            18          0.445          0.298          0.479          0.401       0.17   0.132
+   spread 3 personas                   18          0.510          0.353          0.468          0.442      -0.09   0.007
+   spread 3 independent samples        18          0.497          0.339          0.458          0.430       0.28   0.019
+   SPLIT debate (day level)            20          0.241          0.204          0.421          0.212       0.43   0.403
+   SPLIT no debate (day level)         20          0.149          0.279          0.381          0.156       0.40   0.514
+   human vs another human             MAE 0.265, 0.375, 0.440; ρ 0.50, -0.10, -0.15
+
+   same-days check (37 days where every tweet-level AF is defined): ρ vs 3-rater mean — single call 0.01; 3 personas 0.01; debate (tweet level) 0.04; 3 independent samples 0.01; spread 3 personas 0.13; spread 3 independent samples 0.11; SPLIT debate (day level) 0.68; SPLIT no debate (day level) -0.17
+
+   calls: phase 1 2,400 (stance + single, every tweet); phase 2 1,480 (3 personas + 4 debate + 3 samples, 148 stance tweets)
+
+== B. Top Companies test–retest, 200 E16 days (all > 30 tweets; 6 independent 30-tweet samples per day)
+   one argument / tweet order per sample (seeds 0, 2, 4, 6 bull first / oldest first; 3, 5 bear first / newest first)
+                 1 vs 1 (mean of 9 cross pairs)   3 vs 3   95% CI (days bootstrap)   Spearman–Brown 3 from 1  parse fails
+   debate                                  0.51     0.71              [0.62, 0.78]                      0.76            0
+   no debate                               0.79     0.89              [0.85, 0.93]                      0.92            0
+   debate − no debate, 3 vs 3: -0.19 [95% CI -0.28, -0.10] (paired bootstrap over days)
+   tokens per SPLIT reading (logged, same definition as cost_reliability.txt): debate 4,653 (3 calls), no debate 1,391 (1 call), 3.3×
+   equal cost: debate 1 vs 1 = 0.51 (~4,653 tokens per reading) vs no debate 3 vs 3 = 0.89 (~4,174 tokens)
+   For reference (results/cost_reliability.txt): equinxx 3 vs 3 debate 0.83 / no debate 0.66; Top Companies 1 vs 1 (all 6,282 days) debate 0.53 / no debate 0.70.

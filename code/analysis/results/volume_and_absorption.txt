@@ -1,0 +1,42 @@
+== 14B (qwen2.5-14b-instruct-q4_K_M) — target: next-day log VOLUME
+  baseline V test R² 0.577, MSE 0.0406  (train 662, test 194 stock-days)
+  + feature         coef    (se)     t     ΔR²     ΔMSE             95% CI
+  D_debate         0.017 (0.010)   1.7  +0.004   0.0004  [-0.0005,  0.0016]
+  D_single         0.010 (0.009)   1.1  +0.001   0.0001  [-0.0005,  0.0007]
+  D_persona        0.012 (0.009)   1.3  -0.000  -0.0000  [-0.0007,  0.0007]
+  P_spread        -0.012 (0.010)  -1.2  +0.001   0.0001  [-0.0003,  0.0005]
+  AF_debate        0.003 (0.011)   0.2  -0.000  -0.0000  [-0.0002,  0.0001]
+  AF_single        0.006 (0.010)   0.7  -0.001  -0.0001  [-0.0005,  0.0003]
+  view_share      -0.002 (0.014)  -0.2  +0.001   0.0001  [-0.0000,  0.0001]
+  FinBERT_D_op    -0.016 (0.009)  -1.7  +0.006   0.0006  [-0.0003,  0.0015]
+  Spearman ρ with what the market shows TODAY (text universe, raw features):
+  feature         today vol  today volume  tweet count
+  D_debate            -0.04          0.12        -0.01
+  D_single            -0.14          0.02        -0.15
+  D_persona           -0.12          0.01        -0.14
+  P_spread             0.08          0.12         0.17
+  AF_debate            0.00          0.18         0.19
+  AF_single           -0.03          0.18         0.19
+  view_share           0.36          0.07         0.21
+
+== 7B (qwen2.5-7b-instruct-q8_0) — target: next-day log VOLUME
+  baseline V test R² 0.577, MSE 0.0406  (train 662, test 194 stock-days)
+  + feature         coef    (se)     t     ΔR²     ΔMSE             95% CI
+  D_debate        -0.000 (0.010)  -0.0  +0.000   0.0000  [-0.0000,  0.0000]
+  D_single         0.012 (0.008)   1.5  -0.005  -0.0005  [-0.0013,  0.0002]
+  D_persona        0.011 (0.010)   1.1  +0.001   0.0001  [-0.0005,  0.0006]
+  P_spread         0.007 (0.012)   0.6  +0.001   0.0001  [-0.0003,  0.0005]
+  AF_debate       -0.000 (0.010)  -0.0  -0.000  -0.0000  [-0.0000,  0.0000]
+  AF_single        0.004 (0.011)   0.4  +0.000   0.0000  [-0.0002,  0.0002]
+  view_share       0.000 (0.011)   0.0  -0.000  -0.0000  [-0.0000,  0.0000]
+  FinBERT_D_op    -0.016 (0.009)  -1.7  +0.006   0.0006  [-0.0003,  0.0015]
+  Spearman ρ with what the market shows TODAY (text universe, raw features):
+  feature         today vol  today volume  tweet count
+  D_debate            -0.10          0.11        -0.04
+  D_single            -0.09          0.09        -0.12
+  D_persona           -0.10          0.07        -0.08
+  P_spread             0.11          0.03         0.09
+  AF_debate            0.11          0.16         0.12
+  AF_single            0.10          0.12         0.18
+  view_share           0.28          0.11         0.11
+

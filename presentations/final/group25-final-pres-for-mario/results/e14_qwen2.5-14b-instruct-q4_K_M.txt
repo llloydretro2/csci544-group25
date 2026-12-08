@@ -1,0 +1,29 @@
+E14 — v2 MEASUREMENT CHOICE (no prices read). E14 hash 172f1d919fb472bb; v1 hash 68e6378239b605f1
+evaluation days 100 (tweets: median 93, >= 100: 44); tickers {'TSLA': 77, 'AAPL': 13, 'META': 4, 'AMZN': 3, 'NIO': 3}
+
+== A–B test–retest Spearman (95% bootstrap interval over days)
+  -- all days (n 100)
+  measure                         m = 1                   m = 2                   m = 3
+  SPLIT_debate      0.58 [ 0.41,  0.72]     0.74 [ 0.62,  0.82]     0.83 [ 0.75,  0.88]
+  SPLIT_plain       0.63 [ 0.48,  0.75]     0.66 [ 0.51,  0.79]     0.68 [ 0.52,  0.80]
+  LEAN_debate       0.71 [ 0.58,  0.80]     0.81 [ 0.72,  0.87]     0.89 [ 0.83,  0.93]
+  LEAN_plain        0.72 [ 0.58,  0.82]     0.81 [ 0.70,  0.88]     0.90 [ 0.83,  0.93]
+  STANCE            0.51 [ 0.34,  0.65]     0.65 [ 0.51,  0.76]     0.71 [ 0.58,  0.80]
+  -- >= 100 tweets (n 44)
+  measure                         m = 1                   m = 2                   m = 3
+  SPLIT_debate      0.48 [ 0.19,  0.69]     0.74 [ 0.57,  0.84]     0.85 [ 0.73,  0.91]
+  SPLIT_plain       0.54 [ 0.28,  0.74]     0.59 [ 0.29,  0.83]     0.61 [ 0.29,  0.82]
+  LEAN_debate       0.58 [ 0.37,  0.73]     0.77 [ 0.59,  0.86]     0.91 [ 0.83,  0.94]
+  LEAN_plain        0.72 [ 0.54,  0.84]     0.72 [ 0.52,  0.85]     0.84 [ 0.71,  0.91]
+  STANCE            0.46 [ 0.17,  0.67]     0.63 [ 0.39,  0.79]     0.64 [ 0.41,  0.79]
+
+== RULE: debate SPLIT >= 0.75 on all days and on >= 100-tweet days → m = 2 fails, m = 3 passes  ⇒  **v2 uses m = 3**
+
+== descriptive
+  one order instead of two (seed 0 vs seed 1): debate SPLIT 0.63 (two orders 0.58); plain 0.54 (two orders 0.63)
+  m = 1: STANCE vs debate SPLIT -0.12; STANCE vs |LEAN| 0.28; STANCE median 0.40 (range 0.30–0.83)
+  m = 3: STANCE vs debate SPLIT -0.16; STANCE vs |LEAN| 0.34; STANCE median 0.41 (range 0.30–0.83)
+  7B vs 14B on the same 200 records: debate SPLIT -0.25, plain SPLIT 0.08, debate LEAN 0.78
+  7B test–retest (seed 0 vs 1), debate SPLIT 0.35 (14B 0.58); 7B parse failures 0
+  parse failures by measure (over 600 samples): {'SPLIT_debate': 0, 'SPLIT_plain': 0, 'LEAN_debate': 0, 'LEAN_plain': 0, 'STANCE': 0}
+  STANCE parse failure rate 0.0% (rule: reword and rerun if > 2%)

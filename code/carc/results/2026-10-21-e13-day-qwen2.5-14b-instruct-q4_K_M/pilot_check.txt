@@ -1,0 +1,62 @@
+E13 FULL RUN CHECK — 1349 stock-days, D:\OneDrive\USC\CSCI544\project\code\carc\results\2026-10-21-e13-day-qwen2.5-14b-instruct-q4_K_M\results.jsonl
+prompt hashes in file: ['68e6378239b605f1']; current code: 68e6378239b605f1
+
+== 0–100 answers: parse rate, and the spread of values (a constant answer would be useless)
+  debate_split_bullfirst parsed 1349/1349  min   0  median  10.0  max  90  distinct 20
+  debate_split_bearfirst parsed 1349/1349  min   0  median  20.0  max  90  distinct 20
+  debate_lean_bullfirst  parsed 1349/1349  min   0  median  75.0  max 100  distinct 20
+  debate_lean_bearfirst  parsed 1349/1349  min   0  median  75.0  max 100  distinct 25
+  plain_split_fwd        parsed 1349/1349  min   0  median  30.0  max  85  distinct 21
+  plain_split_rev        parsed 1349/1349  min   0  median  30.0  max  90  distinct 21
+  plain_lean_fwd         parsed 1349/1349  min  12  median  65.0  max 100  distinct 30
+  plain_lean_rev         parsed 1349/1349  min  12  median  65.0  max 100  distinct 30
+  worst parse rate 100.0% (target >= 98%)
+
+== arguments
+  bull: words median 89, max 189 (limit 120); hit the 300-token cap 0; concede no support 217/1349
+  bear: words median 78, max 188 (limit 120); hit the 300-token cap 0; concede no support 791/1349
+  replies containing Chinese characters: 5 [('TSLA|2022-01-03|main', 'bull'), ('NIO|2022-06-27|main', 'bull'), ('TSLA|2022-07-29|main', 'bull'), ('AMZN|2022-09-12|main', 'bull'), ('AMD|2022-05-16|main', 'bear')]
+
+== context (num_ctx 4096)
+  longest judge prompt, estimated at 3 chars/token: 2643 tokens
+  largest prompt_eval_count reported by Ollama: 2947 (smaller than the prompt when the server reuses a cached prefix; a value near 4096 would mean truncation)
+
+== two example stock-days, full replies (for reading by eye)
+--- META|2022-05-19|main  (9 of 9 tweets)
+  [1] Update on Mega Tech Shorts 2Q 2022 Short $AAPL +19.2% Short $AMZN +34.5% Short $FB +14.5% Short $GOOGL +20.2% Short $MSFT +17.9% Short $NVDA +36.6% Equal Weight
+  [2] $FB Meta is freezing hiring for their product teams
+  [3] Facebook, $FB, freezes hiring for shopping team, Messenger Kids, and other products.
+  [4] 🐳 news: - $KSS execs leave before earnings tom - Elon Musk: politically attacked - $FB, $AMZN hiring freeze - Gas 📈 - Yellen: halt China tariffs - Melvin Capita
+  [5] Good morning TRADERS 💥👍 Tks for checking the #stickynote again today 👀📈 $CSCO another mega cap getting hit, cut guidance and looking to SHORT $44 $LCID actually
+  [6] 2022 Returns $TWTR: -15% $AAPL: -20% $GOOG: -23% $MSFT: -24% $ADBE: -30% $TSLA: -33% $AMD: -33% $AMZN: -36% $CRM: -38% $NVDA: -42% $FB: -43% $MRNA: -46% $SQ: -4
+  [7] Citadel is simply absorbing the largest bag in the history of finance. They paid off Melvin to maintain for a few months while they absorbed the short positions
+  [8] $APPL and $GOOGL are being fled to as the last big “safety” names… However, they are still overvalued. People don’t seem to realize that the last 2 years were t
+  ...
+  BULL: The tweets do not provide strong support for META (formerly FB) going up. Most tweets discuss hiring freezes, short positions, and negative returns, without any bullish sentiment. Only Tweet [9] mentions a keynote focusing on messaging with businesses, but it does not indicate an expectation for the stock to rise. Therefore, there is insufficient bullish evidence in the given tweets.
+  BEAR: The tweets suggest a bearish outlook on META (formerly FB). [2] and [3] indicate that Meta is freezing hiring for several product teams, which could signal internal challenges. [5] mentions Meta as a potential short candidate, aligning with broader market sentiment. [6] shows that META has one of the worst returns among major tech stocks at -43%. [7] implies potential market manipulation affecting META's price negatively. Overall, these tweets point to concerns about Meta's growth and market position, suggesting a downward trend.
+  d_split_bullfirst='{"score": 0}'  d_split_bearfirst='{"score": 0}'  d_lean_bullfirst='{"score": 0}'  d_lean_bearfirst='{"score": 0}'  p_split_fwd='{"score": 60}'  p_split_rev='{"score": 70}'  p_lean_fwd='{"score": 20}'  p_lean_rev='{"score": 20}'
+--- TSLA|2021-10-27|main  (30 of 164 tweets)
+  [1] P/L: -$379.5K 👎 Loss. Was up about $207K in the morning mainly off $BKKT but got stuck in th at 100 point $TSLA deathdrop dump without really much in the way of
+  [2] I am kind of happy about #Tesla stock pull back today. IMO too much FOMO was setting in. I am good with $TSLA hovering in 1 Trillion+ territory for some time un
+  [3] Let's go! $TSLA [URL]
+  [4] I believe $TSLA ran ~4/5% the last big time GS upped their PT in Dec 2020 to $780 from $455. We also got a capital raise 5 days later which many joked we should
+  [5] When I travel and need to rent a car, I will use Hertz. $TSLA #Tesla
+  [6] So that alleged 100,000 Hertz $TSLA purchase turns out to be a tax dodge. [URL] via @WSJ
+  [7] TOTAL DOMINATION IN CHINA: Model 3 is the best-selling car of its size segment (all powertrains) Sept YTD in China, even outselling the Toyota Corolla. Model Y 
+  [8] Not sure why I check $TSLA stock every day. I’m not gonna sell it for at-least 10 years 🤷‍♂️
+  ...
+  BULL: Several tweets suggest a bullish outlook on TSLA:
+
+- Goldman Sachs raised its price target to $1125 from $905, maintaining a Buy rating (Tweet 12).
+- Tesla's market dominance in China is highlighted, with Model 3 and Model Y leading sales (Tweet 7).
+- A tweet mentions large institutional funds injecting money into TSLA (Tweet 23).
+- An analyst's price target of $1,200 for TSLA is mentioned, based on EV adoption rates (Tweet 27).
+- A significant dark pool trade of 1.15 million shares at $1049.91 is noted, indicating substantial money flow (Tweet 29).
+
+These tweets indicate strong support and positive expectations for TSLA's future performance.
+  BEAR: Few of the tweets suggest a bearish outlook on TSLA. The most notable is:
+
+[1] P/L: -$379.5K 👎 Loss. Was up about $207K in the morning mainly off $BKKT but got stuck in th at 100 point $TSLA deathdrop dump without really much in the way of bounces to get out. Got the bottom in the end but took too many losses on the way day to recover. $DWAC $LIDR
+
+This tweet indicates significant losses due to a sudden drop in TSLA stock price, suggesting a pessimistic view. However, the majority of the tweets do not support a bearish stance.
+  d_split_bullfirst='{"score": 20}'  d_split_bearfirst='{"score": 20}'  d_lean_bullfirst='{"score": 85}'  d_lean_bearfirst='{"score": 85}'  p_split_fwd='{"score": 47}'  p_split_rev='{"score": 60}'  p_lean_fwd='{"score": 75}'  p_lean_rev='{"score": 85}'

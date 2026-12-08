@@ -1,0 +1,70 @@
+E17 — self-critique in one prompt (measurement only) — FAKE REPLIES, PIPELINE TEST
+E17 hash b30aefd76bc230f6; 1200 / 1200 samples scored; 200 days
+
+== 1. parse failures and reply length
+   selfdebate  split missing 0, lean missing 0 of 1200; completion tokens median 120, hit the 450-token cap 0
+   critique    split missing 0, lean missing 0 of 1200; completion tokens median 120, hit the 260-token cap 0
+
+== 2. test–retest stability (Spearman across days; 95% CI = bootstrap over days, 2,000 draws)
+   SPLIT PRIMARY seed 0 vs seed 2  (200 days)
+     debate       0.52 [0.41, 0.63]
+     no debate    0.79 [0.73, 0.85]
+     selfdebate   0.08 [-0.06, 0.22]
+     critique    -0.01 [-0.14, 0.13]
+     selfdebate − debate: -0.44 [-0.63, -0.25] → selfdebate lower
+     selfdebate − no debate: -0.71 [-0.86, -0.56] → selfdebate lower
+     critique − no debate: -0.80 [-0.95, -0.65] → critique lower
+     critique − debate: -0.53 [-0.69, -0.36] → critique lower
+   SPLIT 3 vs 3: {0,2,3} vs {4,5,6}  (200 days)
+     debate       0.71 [0.62, 0.78]
+     no debate    0.89 [0.85, 0.93]
+     selfdebate  -0.04 [-0.18, 0.10]
+     critique     0.03 [-0.11, 0.18]
+     selfdebate − debate: -0.75 [-0.90, -0.59] → selfdebate lower
+     selfdebate − no debate: -0.93 [-1.08, -0.79] → selfdebate lower
+     critique − no debate: -0.87 [-1.01, -0.72] → critique lower
+     critique − debate: -0.68 [-0.84, -0.50] → critique lower
+   LEAN PRIMARY seed 0 vs seed 2  (200 days)
+     debate       0.73 [0.65, 0.80]
+     no debate    0.73 [0.64, 0.80]
+     selfdebate  -0.08 [-0.23, 0.05]
+     critique     0.02 [-0.12, 0.16]
+     selfdebate − debate: -0.82 [-0.98, -0.65] → selfdebate lower
+     selfdebate − no debate: -0.81 [-0.97, -0.65] → selfdebate lower
+     critique − no debate: -0.71 [-0.87, -0.53] → critique lower
+     critique − debate: -0.71 [-0.86, -0.53] → critique lower
+   LEAN 3 vs 3: {0,2,3} vs {4,5,6}  (200 days)
+     debate       0.85 [0.79, 0.89]
+     no debate    0.87 [0.82, 0.91]
+     selfdebate  -0.03 [-0.17, 0.11]
+     critique    -0.02 [-0.16, 0.12]
+     selfdebate − debate: -0.88 [-1.03, -0.72] → selfdebate lower
+     selfdebate − no debate: -0.90 [-1.06, -0.75] → selfdebate lower
+     critique − no debate: -0.90 [-1.04, -0.76] → critique lower
+     critique − debate: -0.87 [-1.01, -0.72] → critique lower
+
+== 3. tokens per reading (prompt + completion, SPLIT and LEAN together; mean over scored samples)
+   debate         6,300   calls 4   ×2.3 of no debate
+   no debate      2,770   calls 2   ×1.0 of no debate
+   selfdebate     1,271   calls 1   ×0.5 of no debate
+   critique       4,021   calls 3   ×1.5 of no debate
+
+== 4. agreement between arms (seed 0 readings, Spearman across days) and how much critique revises
+   SPLIT selfdebate vs debate: -0.10
+   SPLIT selfdebate vs no debate: 0.00
+   SPLIT critique vs no debate: 0.06
+   SPLIT critique vs debate: -0.06
+   SPLIT debate vs no debate: 0.58
+   critique changed SPLIT on 99% of 1200 samples; mean change +0.075, mean |change| 0.300; lowered 43%, raised 56%
+   mean SPLIT: debate 0.300, no debate 0.432, selfdebate 0.509, critique 0.507
+
+== 5. concession: SPLIT when a side says the tweets give it little or no support (CONCEDE regex)
+   debate      concedes on 66% of 1200 samples; mean SPLIT 0.224 when a side concedes vs 0.443 when not
+   selfdebate  concedes on 52% of 1200 samples; mean SPLIT 0.511 when a side concedes vs 0.506 when not
+
+== 6. the 40 H2c days (seed 0 = the tweets the raters read); DESCRIPTIVE ONLY (ICC(2,3) 0.35 < 0.50)
+   all 40 (n 40): debate MAE 0.203 ρ 0.55; no debate MAE 0.309 ρ -0.19; selfdebate MAE 0.310 ρ -0.17; critique MAE 0.357 ρ 0.07
+   differ 20 (n 20): debate MAE 0.195 ρ 0.64; no debate MAE 0.463 ρ -0.05; selfdebate MAE 0.329 ρ -0.16; critique MAE 0.371 ρ -0.01
+   random 20 (n 20): debate MAE 0.212 ρ 0.43; no debate MAE 0.156 ρ 0.40; selfdebate MAE 0.291 ρ -0.23; critique MAE 0.343 ρ -0.01
+   all, no TSLA (n 16): debate MAE 0.155 ρ 0.82; no debate MAE 0.173 ρ 0.22; selfdebate MAE 0.271 ρ 0.02; critique MAE 0.329 ρ 0.15
+   (rater-to-rater MAE 0.27–0.37, ρ −0.05–0.35: results/explore_1118b.txt)

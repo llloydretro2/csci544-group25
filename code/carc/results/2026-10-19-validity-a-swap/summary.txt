@@ -1,0 +1,19 @@
+Judge order swap, Qwen2.5-7B-Instruct 4-bit (MLX), 200 tweets, 0s
+
+All tweets (n = 200)
+  Spearman c original vs swapped     0.81
+  Spearman d original vs swapped     0.71
+  identical c                        39%
+  mean |Δc|                          0.117
+  side flips (one side of 0.5 to the other)  5%
+  mean c original / swapped          0.676 / 0.605   (shift toward whichever side is shown last?)
+  for reference, Spearman d_debate vs d_single  0.50
+
+Tweets with a view (n = 38)
+  Spearman c original vs swapped     0.88
+  Spearman d original vs swapped     0.88
+  identical c                        58%
+  mean |Δc|                          0.066
+  side flips (one side of 0.5 to the other)  3%
+  mean c original / swapped          0.767 / 0.712   (shift toward whichever side is shown last?)
+  for reference, Spearman d_debate vs d_single  0.47

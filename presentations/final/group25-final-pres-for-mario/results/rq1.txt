@@ -1,0 +1,48 @@
+RQ1 — human labels vs model (pre-spec 2026-11-09). REAL DATA. E12 /Users/amon/Library/CloudStorage/OneDrive-个人/USC/CSCI544/project/annotation/2026-10-21-e12-100  H2c /Users/amon/Library/CloudStorage/OneDrive-个人/USC/CSCI544/project/annotation/2026-10-23-h2c-40
+
+================ E12 (tweets) ================
+-- all: 100 tweets, 5 annotators
+  MAIN §4.1  n 15 (of 25 opposite; human majority no view 6, no majority 4): single right 11 (73%), debate right 4 (27%), sign test p 0.118, permutation p 0.632 → cannot tell
+  ceiling §3 (direction accuracy where both take a side; truth = majority of the other annotators)
+    agree    annotators 91%–97% (mean 95%)   single 96%   debate 96%
+    differ   annotators 75%–93% (mean 89%)   single 73%   debate 42%
+    weighted annotators 91%–96% (mean 95%)   single 95%   debate 94%
+  stance filter: model has_view vs human majority agree on 73% of 91 (model view / human none 12, model none / human view 13)
+  direction vs 5-annotator majority (tie = no side, left out): agree single 94% debate 94%; differ single 76% debate 35%; weighted single 94% debate 92%
+  e12_score.py convention (tie = wrong), re-weighted: single 93.6%, debate 92.0%
+  one side tied (15): human majority bullish 5, bearish 3, no view 3, none 4; debate-tied 12: majority = single's side on 5
+  Spearman(d_single, human_d) 0.24 (p 0.021, n 93)
+  Spearman(d_debate, human_d) 0.24 (p 0.033, n 77)
+-- without TSLA §6: 46 tweets, 5 annotators
+  MAIN §4.1  n 7 (of 11 opposite; human majority no view 3, no majority 1): single right 3 (43%), debate right 4 (57%), sign test p 1.000, permutation p 0.426 → cannot tell
+  ceiling §3 (direction accuracy where both take a side; truth = majority of the other annotators)
+    agree    annotators 88%–100% (mean 92%)   single 92%   debate 92%
+    differ   annotators 75%–100% (mean 88%)   single 46%   debate 71%
+    weighted annotators 87%–100% (mean 92%)   single 90%   debate 91%
+  stance filter: model has_view vs human majority agree on 66% of 41 (model view / human none 7, model none / human view 7)
+  direction vs 5-annotator majority (tie = no side, left out): agree single 93% debate 93%; differ single 50% debate 57%; weighted single 91% debate 92%
+  e12_score.py convention (tie = wrong), re-weighted: single 91.3%, debate 91.0%
+  one side tied (8): human majority bullish 2, bearish 1, no view 2, none 3; debate-tied 7: majority = single's side on 2
+  Spearman(d_single, human_d) 0.11 (p 0.482, n 41)
+  Spearman(d_debate, human_d) 0.20 (p 0.271, n 33)
+-- leave one annotator out §7 (main comparison)
+  without KJKUO  n 12 (of 25 opposite; human majority no view 2, no majority 11): single right 8 (67%), debate right 4 (33%), sign test p 0.388, permutation p 0.125 → cannot tell
+  without MAA    n 12 (of 25 opposite; human majority no view 5, no majority 8): single right 8 (67%), debate right 4 (33%), sign test p 0.388, permutation p 0.401 → cannot tell
+  without MJV    n 11 (of 25 opposite; human majority no view 4, no majority 10): single right 7 (64%), debate right 4 (36%), sign test p 0.549, permutation p 0.074 → cannot tell
+  without NS     n 12 (of 25 opposite; human majority no view 3, no majority 10): single right 8 (67%), debate right 4 (33%), sign test p 0.388, permutation p 0.316 → cannot tell
+  without WL     n 10 (of 25 opposite; human majority no view 4, no majority 11): single right 6 (60%), debate right 4 (40%), sign test p 0.754, permutation p 0.105 → cannot tell
+
+================ H2c (stock-days) ================
+raters ['CDX', 'MAA', 'MJV']; missing ratings 0
+ceiling §3: ICC(2,1) 0.15, ICC(2,3) 0.35 → UNRELIABLE (< 0.50): no method verdict; pairwise Spearman [0.35, 0.22, -0.05]
+MAIN §4.2 (differ 20, seed 0)  not read: mean |debate − human| − |plain − human| = -0.268 [-0.405, -0.112], permutation p 0.013 → debate reads these items better (beyond overall leaning); debate closer on 15 of 20 days
+  supplement v2 (3 samples)      mean |debate_v2 − human| − |plain_v2 − human| = -0.324 [-0.463, -0.159], permutation p 0.017 → debate_v2 reads these items better (beyond overall leaning); debate_v2 closer on 18 of 20 days
+  Spearman with human mean, random 20 (n 20): both 0.43  plain 0.40  bearonly 0.36  bullonly 0.42  argsonly 0.71  both_v2 0.56  plain_v2 0.45
+  Spearman with human mean, all 40 (n 40): both 0.55  plain -0.20  bearonly 0.39  bullonly 0.35  argsonly 0.11  both_v2 0.57  plain_v2 -0.16
+  Spearman with human mean, random, no TSLA (n 13): both 0.76  plain 0.75  bearonly 0.77  bullonly 0.79  argsonly 0.67  both_v2 0.65  plain_v2 0.73
+  Spearman with human mean, all, no TSLA (n 16): both 0.82  plain 0.22  bearonly 0.82  bullonly 0.78  argsonly 0.64  both_v2 0.70  plain_v2 0.17
+  without TSLA §6: differ stratum keeps 3 days → not compared
+-- leave one rater out §7 (main comparison)
+  without CDX    mean |debate − human| − |plain − human| = -0.212 [-0.363, -0.053], permutation p 0.116 → debate closer, but mainly through overall leaning / level; debate closer on 13 of 20 days
+  without MAA    mean |debate − human| − |plain − human| = -0.311 [-0.455, -0.149], permutation p 0.003 → debate reads these items better (beyond overall leaning); debate closer on 15 of 20 days
+  without MJV    mean |debate − human| − |plain − human| = -0.254 [-0.409, -0.089], permutation p 0.070 → debate closer, but mainly through overall leaning / level; debate closer on 14 of 20 days

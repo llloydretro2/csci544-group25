@@ -1,0 +1,12 @@
+Tokens per tweet, tweet-level arms (E11) — ESTIMATED from characters, calibrated on logged E15 token counts
+
+calibration: prompt tokens = -28.7 + 0.3504 × chars (r = 0.943, 3000 calls); completion tokens = 0.2184 × chars
+
+E11: 49,923 tweets, 11,723 stance tweets. Mean estimated tokens (prompt + completion):
+   arm                    calls per stance tweet  tokens per stance tweet  × single call
+   single call                                 1                      139            1.0
+   3 personas                                  3                      416            3.0
+   debate                                      4                     1313            9.4
+   stance check (shared)                       1                      109   (every tweet, before any arm)
+   FinBERT: no LLM tokens (a 110M-parameter classifier run locally)
+   totals over all stance tweets: single call 1.63M, 3 personas 4.88M, debate 15.40M; stance checks 5.46M

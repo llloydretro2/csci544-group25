@@ -1,0 +1,44 @@
+model mlx-community/Qwen2.5-7B-Instruct-4bit (MLX, 4-bit, Mac) | tweets 200 | load 2s | generation this session 65.4 min
+calls this session 2000 | prompt tokens 373672 | completion tokens 32332
+
+measure         parsed   mean    std  >=0.5   histogram (0–.2–.4–.6–.8–1)
+d_single           200   0.52   0.37    44%   [37, 69, 16, 14, 64]
+d_single7          200   0.53   0.37    63%   [52, 22, 0, 80, 46]
+d_persona          200   0.44   0.32    38%   [49, 63, 22, 30, 36]
+persona_spread     200   0.06   0.09     0%   [183, 16, 1, 0, 0]
+d_debate           200   0.46   0.29    44%   [30, 74, 20, 36, 40]
+d_debate7          200   0.54   0.26    60%   [18, 62, 0, 101, 19]
+
+How bunched are the answers? (share taken by the single most common value)
+  c_single   distinct values  11 | most common 0.50 = 32%
+  c_debate   distinct values  14 | most common 0.85 = 28%
+  c_single7  distinct values   7 | most common 0.67 = 34%
+  c_debate7  distinct values   7 | most common 0.67 = 46%
+
+Spearman correlation between measures:
+                d_single  d_single7  d_persona  persona_spread  d_debate  d_debate7
+d_single            1.00       0.69       0.87            0.43      0.50       0.55
+d_single7           0.69       1.00       0.69            0.26      0.39       0.50
+d_persona           0.87       0.69       1.00            0.44      0.55       0.52
+persona_spread      0.43       0.26       0.44            1.00      0.28       0.26
+d_debate            0.50       0.39       0.55            0.28      1.00       0.64
+d_debate7           0.55       0.50       0.52            0.26      0.64       1.00
+
+debate (0–100) flips the single call's side on 26% of tweets
+tweets with a view (has_view): 19%
+mean d by has_view (d_debate, d_single):
+          d_debate  d_single
+has_view                    
+False         0.50      0.59
+True          0.31      0.25
+personas disagree on side (not all on one side of 0.5) on 6% of tweets
+
+Per ticker, mean d_debate / mean d_single:
+        d_debate  d_single
+ticker                    
+AAPL        0.48      0.50
+AMD         0.45      0.50
+AMZN        0.51      0.37
+META        0.55      0.62
+NIO         0.34      0.53
+TSLA        0.43      0.61

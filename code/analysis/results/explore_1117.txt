@@ -1,0 +1,71 @@
+EXPLORATORY ANALYSES (2026-11-17, after all pre-registered results; not confirmatory)
+
+== 1. Day-level split-half stability, E11 arms (equinxx; tweets split at random within each stock-day, 50 splits; days where both halves have ≥ 1 stance tweet for that arm)
+   measure                half vs half   full length (Spearman–Brown)  days used
+   disagreement (AF), debate            0.27               0.42            590
+   disagreement (AF), single call       0.29               0.45            594
+   disagreement (AF), 3 personas        0.28               0.44            595
+   disagreement (AF), FinBERT           0.23               0.37            679
+   net bullishness (B), debate          0.23               0.37            590
+   net bullishness (B), single call     0.27               0.43            594
+   net bullishness (B), 3 personas      0.27               0.42            595
+   net bullishness (B), FinBERT         0.33               0.49            679
+   stock-days with any tweets: 856; share of stance tweets that are bullish (debate): 0.942
+
+== 2. H2c: closeness to a single human rater (Spearman over days, averaged over the 3 raters)
+   Human reference = each rater vs each other rater (the closest thing to a human 'stability').
+   -- all 40 days
+   human vs another human             mean  0.17   pairs 0.35, 0.22, -0.05
+   tweets + both cases (debate)       mean  0.42   per rater 0.53, 0.47, 0.26
+   tweets + bull case only            mean  0.24   per rater 0.34, 0.40, -0.03
+   tweets + bear case only            mean  0.26   per rater 0.26, 0.55, -0.03
+   tweets only (no debate)            mean -0.13   per rater -0.26, 0.23, -0.36
+   cases only, no tweets              mean  0.06   per rater -0.17, 0.42, -0.08
+   -- random 20 days
+   human vs another human             mean  0.08   pairs 0.50, -0.10, -0.15
+   tweets + both cases (debate)       mean  0.32   per rater 0.35, 0.68, -0.08
+   tweets + bull case only            mean  0.20   per rater 0.29, 0.58, -0.26
+   tweets + bear case only            mean  0.21   per rater 0.30, 0.70, -0.38
+   tweets only (no debate)            mean  0.25   per rater 0.53, 0.59, -0.39
+   cases only, no tweets              mean  0.42   per rater 0.45, 0.64, 0.16
+   Reading: a condition is 'as close as a human' if its mean reaches the human-vs-human mean. Raters agree poorly (ICC 0.35 < 0.50), so this is descriptive only.
+
+== 3a. RQ2 regression table, E13 (equinxx stock-days): next-day log volatility; coefficient (t), day-clustered; stock fixed effects in every model; SPLIT and LEAN z-scored
+                      (1) market (2) + sentiment (3) + debate SPLIT, no sentiment (4) + debate SPLIT + sentiment (5) + no-debate SPLIT + sentiment (6) both SPLITs + both sentiments
+lvol               +0.144 (3.32)   +0.133 (3.04)                    +0.138 (3.22)                  +0.131 (3.02)                     +0.134 (3.01)                     +0.132 (3.01)
+lvol_w             +0.270 (3.36)   +0.277 (3.49)                    +0.270 (3.38)                  +0.277 (3.48)                     +0.276 (3.44)                     +0.276 (3.47)
+lvol_m             +0.173 (2.13)   +0.171 (2.13)                    +0.186 (2.29)                  +0.179 (2.23)                     +0.179 (2.16)                     +0.178 (2.18)
+lvix               +0.399 (4.49)   +0.351 (3.92)                    +0.383 (4.35)                  +0.348 (3.91)                     +0.355 (3.93)                     +0.356 (3.96)
+ln_n               +0.033 (1.30)   +0.033 (1.29)                    +0.026 (0.99)                  +0.029 (1.10)                     +0.033 (1.23)                     +0.027 (1.02)
+earn_today        -0.045 (-0.58)  -0.039 (-0.51)                   -0.038 (-0.49)                 -0.035 (-0.46)                    -0.042 (-0.54)                    -0.034 (-0.46)
+earn_next          +0.412 (6.16)   +0.407 (6.09)                    +0.397 (5.97)                  +0.399 (5.95)                     +0.407 (6.05)                     +0.398 (5.95)
+LEAN_debate                       -0.035 (-2.74)                                                  -0.031 (-2.25)                                                      -0.046 (-2.00)
+SPLIT_debate_abn                                                    +0.021 (1.97)                  +0.012 (1.08)                                                       +0.013 (1.08)
+LEAN_plain                                                                                                                          -0.025 (-1.40)                     +0.019 (0.74)
+SPLIT_plain_abn                                                                                                                      +0.006 (0.39)                    -0.001 (-0.04)
+n                           1249            1249                             1249                           1249                              1249                              1249
+R²                        0.5945          0.5974                           0.5959                         0.5978                            0.5962                            0.5980
+
+== 3b. RQ2 regression table, E11 tweet-level arms (equinxx, 856 stock-days with ≥ 10 tweets): AF = Antweiler–Frank disagreement, B = net bullishness (the sentiment control); coefficient (t)
+               market only      debate: AF  debate: AF + B single call: AF single call: AF + B  3 personas: AF 3 personas: AF + B     FinBERT: AF FinBERT: AF + B
+lvol         +0.166 (3.40)   +0.165 (3.40)   +0.167 (3.41)   +0.165 (3.42)       +0.166 (3.42)   +0.166 (3.42)      +0.166 (3.43)   +0.166 (3.40)   +0.162 (3.30)
+lvol_w       +0.312 (3.33)   +0.316 (3.38)   +0.317 (3.39)   +0.318 (3.41)       +0.319 (3.42)   +0.318 (3.41)      +0.319 (3.43)   +0.313 (3.34)   +0.317 (3.38)
+lvol_m       +0.138 (1.47)   +0.135 (1.44)   +0.134 (1.44)   +0.134 (1.44)       +0.133 (1.42)   +0.134 (1.44)      +0.132 (1.42)   +0.138 (1.47)   +0.140 (1.50)
+lvix         +0.364 (3.54)   +0.347 (3.35)   +0.341 (3.30)   +0.343 (3.31)       +0.340 (3.28)   +0.341 (3.30)      +0.337 (3.26)   +0.364 (3.54)   +0.345 (3.35)
+ln_n        -0.020 (-0.30)  -0.015 (-0.23)  -0.029 (-0.44)  -0.018 (-0.28)      -0.026 (-0.39)  -0.018 (-0.28)     -0.027 (-0.40)  -0.019 (-0.29)  -0.022 (-0.34)
+earn_today  -0.035 (-0.39)  -0.031 (-0.35)  -0.029 (-0.33)  -0.029 (-0.33)      -0.028 (-0.32)  -0.028 (-0.32)     -0.027 (-0.31)  -0.035 (-0.39)  -0.036 (-0.40)
+earn_next    +0.422 (5.69)   +0.411 (5.58)   +0.412 (5.63)   +0.408 (5.57)       +0.410 (5.62)   +0.407 (5.56)      +0.409 (5.62)   +0.422 (5.71)   +0.420 (5.65)
+view_share  -0.312 (-1.17)  -0.292 (-1.09)  -0.328 (-1.21)  -0.288 (-1.08)      -0.309 (-1.15)  -0.289 (-1.08)     -0.312 (-1.16)  -0.313 (-1.17)  -0.302 (-1.13)
+ln_nview     +0.076 (1.04)   +0.062 (0.83)   +0.083 (1.07)   +0.065 (0.87)       +0.075 (1.01)   +0.064 (0.86)      +0.075 (1.01)   +0.077 (1.04)   +0.082 (1.12)
+no_view      +0.080 (1.26)   +0.066 (1.03)   +0.092 (1.38)   +0.070 (1.10)       +0.083 (1.28)   +0.069 (1.08)      +0.083 (1.29)   +0.080 (1.26)   +0.087 (1.38)
+AF_debate                    +0.019 (1.55)   +0.002 (0.17)                                                                                                       
+B_debate                                    -0.030 (-2.16)                                                                                                       
+AF_single                                                    +0.023 (2.05)       +0.015 (1.16)                                                                   
+B_single                                                                        -0.017 (-1.20)                                                                   
+AF_persona                                                                                       +0.026 (2.18)      +0.016 (1.22)                                
+B_persona                                                                                                          -0.019 (-1.35)                                
+AF_finbert                                                                                                                         -0.003 (-0.19)  -0.001 (-0.05)
+B_finbert                                                                                                                                          -0.016 (-1.12)
+n                      856             856             856             856                 856             856                856             856             856
+R²                  0.5716          0.5726          0.5746          0.5733              0.5739          0.5737             0.5745          0.5717          0.5723
+

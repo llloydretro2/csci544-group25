@@ -1,0 +1,60 @@
+E13 FORMAT PILOT CHECK — 20 stock-days, D:\OneDrive\USC\CSCI544\project\code\carc\results\2026-10-21-e13-day-qwen2.5-14b-instruct-q4_K_M\pilot\results.jsonl
+prompt hashes in file: ['ad1b424415dc70e5']; current code: ad1b424415dc70e5
+
+== 0–100 answers: parse rate, and the spread of values (a constant answer would be useless)
+  debate_split_bullfirst parsed 1/20  min   0  median   0.0  max   0  distinct  1   not a bare number: ['Based on the analysis of the tweets,', 'Based on the analysis of the tweets,', 'Based on the analysis of the tweets,']
+  debate_split_bearfirst parsed 1/20  min   0  median   0.0  max   0  distinct  1   not a bare number: ['Based on the analysis of the tweets,', 'Based on the analysis of the tweets,', 'Based on the analysis of the tweets,']
+  debate_lean_bullfirst  parsed 6/20  min  50  median  75.0  max 100  distinct  2   not a bare number: ['Based on the analysis of the tweets,', 'Given the analysis of the tweets, there', '50\n\nThe tweets do not provide']
+  debate_lean_bearfirst  parsed 4/20  min  50  median  75.0  max 100  distinct  2   not a bare number: ['Based on the analysis of the tweets,', 'Given the analysis of the tweets, there', '50\n\nThe tweets do not provide']
+  plain_split_fwd        parsed 0/20  min  -1  median  -1.0  max  -1  distinct  0   not a bare number: ['To determine the level of division among the', 'To determine the level of division among the', 'Based on the tweets provided, the sentiment']
+  plain_split_rev        parsed 0/20  min  -1  median  -1.0  max  -1  distinct  0   not a bare number: ['To determine how divided the authors are about', 'To determine the level of division among the', 'Based on the tweets provided, the sentiment']
+  plain_lean_fwd         parsed 1/20  min  50  median  50.0  max  50  distinct  1   not a bare number: ['To determine the overall lean of the tweets', 'To determine the overall lean of the tweets', 'To determine the overall lean of the tweets']
+  plain_lean_rev         parsed 2/20  min  50  median  52.5  max  55  distinct  2   not a bare number: ['To determine the overall sentiment towards AAPL', 'Given the tweets provided, there is a', 'To determine the overall lean of the tweets']
+  worst parse rate 0.0% (target >= 98%)
+
+== arguments
+  bull: words median 92, max 135 (limit 120); hit the 220-token cap 1; concede no support 7/20
+  bear: words median 79, max 108 (limit 120); hit the 220-token cap 0; concede no support 12/20
+  replies containing Chinese characters: 0 []
+
+== context (num_ctx 4096)
+  longest judge prompt, estimated at 3 chars/token: 2309 tokens
+  largest prompt_eval_count reported by Ollama: 2194 (smaller than the prompt when the server reuses a cached prefix; a value near 4096 would mean truncation)
+
+== two example stock-days, full replies (for reading by eye)
+--- AAPL|2021-10-28|main  (13 of 13 tweets)
+  [1] There are no guarantees, but with $MSFT $GOOGL & $QQQ above the September high, it's likely $AAPL is just lulling us to sleep before its turn in the rotation $A
+  [2] $QQQ daily shooting star after making ATHs and double topping. If $AAPL $AMZN decide to taking a number 2 after earnings (use your imagination), we'll get the r
+  [3] 💰 3 stocks I will hold for 10+ years💰 $O 🏬 $KO 🥤 $AAPL 🍎 What are 3 of yours?
+  [4] Here’s how the $1T market cap club members have performed since 2017 👀 $AAPL $MSFT $GOOGL $AMZN $TSLA $FB [URL]
+  [5] My Mimi was the greatest investor I’ll probably ever know. She put her IRA 40% $goog 40% $aapl with the rest $spy $brk.b. Since she passed her kids have pulled 
+  [6] $CCXI $WM $F $C $IVC $TSLA $WMT $CVS $RDIB $ASTR $SHOP $OTRK $LCID $WTRH $SXTC $BYND $SPCE $SOS $ANY $AAPL [URL]
+  [7] $MSFT may overtake $AAPL as the most valuable company in the world this week. Microsoft is less than 1.4% away from Apple.
+  [8] huge club day: $AMZN and $AAPL… stay close …. [URL] [URL]
+  ...
+  BULL: Several tweets suggest a bullish outlook for AAPL. Tweet [1] indicates that AAPL is likely to rise after a period of consolidation, targeting a price range of 171-173 within 2-4 months. Tweet [7] notes that AAPL may soon be overtaken by MSFT in market value but doesn't diminish AAPL's potential. Tweet [9] emphasizes the importance of holding quality assets like AAPL for long-term gains. Additionally, tweet [11] highlights the significance of AAPL's EPS in determining market direction, implying that positive EPS could drive the stock higher. Overall, these tweets suggest a positive sentiment towards AAPL's future performance.
+  BEAR: The tweets do not strongly indicate a bearish sentiment towards AAPL. Most tweets are neutral or positive, discussing long-term investment potential, market comparisons, and product releases. Only tweet [2] mentions a potential reversal if AAPL and AMZN underperform after earnings, but this is speculative and not a definitive bearish stance. Therefore, there is insufficient evidence to make a strong bearish case based on the provided tweets.
+  d_split_bullfirst='Based on the analysis of the tweets,'  d_split_bearfirst='Based on the analysis of the tweets,'  d_lean_bullfirst='Based on the analysis of the tweets,'  d_lean_bearfirst='Based on the analysis of the tweets,'  p_split_fwd='To determine the level of division among the'  p_split_rev='To determine how divided the authors are about'  p_lean_fwd='To determine the overall lean of the tweets'  p_lean_rev='To determine the overall sentiment towards AAPL'
+--- AAPL|2021-12-13|main  (30 of 63 tweets)
+  [1] $AAPL Well on it's way to the 2.236 Fib Extension. 🍎 [URL] [URL]
+  [2] weekend, time to get drunk. If u shorted $AAPL anytime this week, take an extra shot.
+  [3] 🏆 You could have made a 900%+ play on $Aapl today following @unusual_whales alert confirmed w the chart. The alert came out under 177$ , and the premium was 24$
+  [4] Get ready for the media pompoms on Monday when $AAPL hits $3 Trillion market cap. These hyped levels are often times near-term tops. [URL]
+  [5] She was right about $AAPL getting to $3 trillion this year all along. See this video from January. Her picks beat 92% of all hedge funds. [URL]
+  [6] $AAPL market cap at $2.94 trillion is higher than the GDPs of any of the following countries: India, the United Kingdom, France, or Russia.
+  [7] Not all Fed tightening cycles are equal. Historically, the higher the inflation when the Fed begins to hike, the worse equities have performed. The faster the t
+  [8] People wondering why $AAPL rallying .. Ask yourself how will major indexes survive when majority of stocks are under their 50 MA.. Simple: pump $AAPL. Also does
+  ...
+  BULL: Several tweets suggest a bullish outlook for AAPL. JPMorgan raised the price target to a street-high $210 per share, indicating strong confidence in the stock's future performance ([22], [23]). Additionally, there is mention of AAPL hitting new record highs and approaching a $3 trillion market cap, which is seen as a significant milestone ([26], [6]). Some tweets highlight the stock's performance and its role in driving major indexes ([18], [25]). While there are mixed opinions, these bullish signals from financial institutions and the stock's performance metrics provide a strong case for an upward trajectory ([16], [21]).
+  BEAR: Several tweets suggest a bearish outlook on AAPL:
+
+- Tweet [9] mentions hitting triple resistance and advises a big short position.
+- Tweet [13] confirms adding a big short position the next day.
+- Tweet [14] highlights a nice short zone coming up.
+- Tweet [19] includes a put option strategy for AAPL.
+- Tweet [25] warns that the market may be overconfident, suggesting potential downside.
+- Tweet [27] criticizes the hype around AAPL reaching $3T, implying a bubble.
+- Tweet [29] advises taking puts on AAPL during a weak market day.
+
+These tweets indicate a significant bearish sentiment towards AAPL.
+  d_split_bullfirst='Based on the analysis of the tweets,'  d_split_bearfirst='Based on the analysis of the tweets,'  d_lean_bullfirst='Given the analysis of the tweets, there'  d_lean_bearfirst='Given the analysis of the tweets, there'  p_split_fwd='To determine the level of division among the'  p_split_rev='To determine the level of division among the'  p_lean_fwd='To determine the overall lean of the tweets'  p_lean_rev='Given the tweets provided, there is a'

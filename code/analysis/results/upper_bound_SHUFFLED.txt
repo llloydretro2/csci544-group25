@@ -1,0 +1,55 @@
+DRY RUN — TARGETS SHUFFLED WITHIN TICKER; NOT A RESULT
+E15 run 2026-10-21-e15-qwen2.5-14b-instruct-q4_K_M (6285 stock-days); E11 run 2026-10-21-full-all-qwen2.5-14b-instruct-q4_K_M (856 stock-days); 2000 trading-day block-bootstrap draws (seed 0); r ≤ 0.05 → ΔR²_true = ∞; > 5% such draws → not identifiable
+
+ΔR²_true = ΔR²_obs / r.  r₁ = retest of one reading after removing the controls; r = reliability of the version in the regression.
+E15 'ge300' = reliability on days with ≥ 300 kept tweets (sample overlap ≤ 10%); reported bound = the larger of 'all' and 'ge300'.
+
+== E15 debate v1  [MAIN]: X = SPLIT_debate_v1_abn; readings s0_debate_abn vs s2_debate_abn
+  regression n 6285; ΔR²_obs 0.00023  [95% CI 0.00000, 0.00131]
+  [all  ] reliability n 6282: r₁ 0.130 [0.103, 0.158]  r 0.130 [0.103, 0.158]  ΔR²_true 0.00178  upper 95% 0.00824  (r ≤ 0.05: 0.0% of draws)
+  [ge300] reliability n 4189: r₁ 0.116 [0.083, 0.150]  r 0.116 [0.083, 0.150]  ΔR²_true 0.00200  upper 95% 0.00953  (r ≤ 0.05: 0.0% of draws)
+  → reported upper bound: 0.00953
+
+== E15 debate v2  [secondary]: X = SPLIT_debate_v2_abn; readings s0_debate_abn vs s2_debate_abn
+  regression n 6285; ΔR²_obs 0.00026  [95% CI 0.00000, 0.00139]
+  [all  ] reliability n 6282: r₁ 0.052 [0.022, 0.080]  r 0.141 [0.064, 0.207]  ΔR²_true 0.00184  upper 95% 0.00972  (r ≤ 0.05: 0.9% of draws)
+  [ge300] reliability n 4189: r₁ 0.041 [0.006, 0.074]  r 0.115 [0.018, 0.193]  ΔR²_true 0.00226  upper 95% not identifiable  (r ≤ 0.05: 8.6% of draws)
+  → reported upper bound: not identifiable
+
+== E15 plain v1  [secondary]: X = SPLIT_plain_v1_abn; readings s0_plain_abn vs s2_plain_abn
+  regression n 6285; ΔR²_obs 0.00014  [95% CI 0.00000, 0.00109]
+  [all  ] reliability n 6282: r₁ 0.243 [0.215, 0.271]  r 0.243 [0.215, 0.271]  ΔR²_true 0.00056  upper 95% 0.00349  (r ≤ 0.05: 0.0% of draws)
+  [ge300] reliability n 4189: r₁ 0.238 [0.205, 0.272]  r 0.238 [0.205, 0.272]  ΔR²_true 0.00057  upper 95% 0.00358  (r ≤ 0.05: 0.0% of draws)
+  → reported upper bound: 0.00358
+
+== E15 plain v2  [secondary]: X = SPLIT_plain_v2_abn; readings s0_plain_abn vs s2_plain_abn
+  regression n 6285; ΔR²_obs 0.00006  [95% CI 0.00000, 0.00087]
+  [all  ] reliability n 6282: r₁ 0.159 [0.132, 0.186]  r 0.362 [0.313, 0.407]  ΔR²_true 0.00016  upper 95% 0.00194  (r ≤ 0.05: 0.0% of draws)
+  [ge300] reliability n 4189: r₁ 0.153 [0.120, 0.187]  r 0.352 [0.290, 0.408]  ΔR²_true 0.00017  upper 95% 0.00199  (r ≤ 0.05: 0.0% of draws)
+  → reported upper bound: 0.00199
+
+== E11 AF_debate  [secondary]: X = AF_debate; readings h0_debate vs h1_debate
+  regression n 856; ΔR²_obs 0.00000  [95% CI 0.00000, 0.00387]
+  [all  ] reliability n 609: r₁ 0.080 [-0.003, 0.161]  r 0.148 [-0.006, 0.278]  ΔR²_true 0.00000  upper 95% not identifiable  (r ≤ 0.05: 9.8% of draws)
+  → reported upper bound: not identifiable
+
+== E11 AF_single  [secondary]: X = AF_single; readings h0_single vs h1_single
+  regression n 856; ΔR²_obs 0.00002  [95% CI 0.00000, 0.00377]
+  [all  ] reliability n 614: r₁ 0.136 [0.036, 0.232]  r 0.239 [0.070, 0.376]  ΔR²_true 0.00008  upper 95% 0.01569  (r ≤ 0.05: 1.2% of draws)
+  → reported upper bound: 0.01569
+
+== yardstick: ΔR² of a control added last to the same E15 regression (control + debate SPLIT in the model)
+  v1: log(1 + tweets) 0.00024   log VIX 0.00011
+  v2: log(1 + tweets) 0.00016   log VIX 0.00008
+
+== reading m single-order 30-tweet samples per day (E15 debate, v1 controls): observable ΔR² = upper bound × r_m, r_m from r₁ ('all') by Spearman–Brown
+  upper bound used: 0.00953 (E15 debate v1); r₁ 0.130
+  m =  1: r_m 0.130  observable ΔR² ≤ 0.00124
+  m =  3: r_m 0.310  observable ΔR² ≤ 0.00296
+  m = 10: r_m 0.600  observable ΔR² ≤ 0.00572
+  m = 13: r_m 0.661  observable ΔR² ≤ 0.00630   ← about all of a day's tweets (402 / 30)
+  m =  ∞: r_m 1.000  observable ΔR² ≤ 0.00953
+
+== §6.1 read-all rule: permutation test of ΔR²_obs, E15 debate v1 (1,000 within-ticker shuffles of y, seeds 1–1,000)
+  ΔR²_obs 0.00023; null 50th / 95th / 99th percentile 0.00006 / 0.00043 / 0.00077; one-sided p 0.162
+  → read-all experiment: drop it (p ≥ 0.05)  [a decision rule only; not a re-test of E15 H1]

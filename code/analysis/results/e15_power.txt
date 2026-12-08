@@ -1,0 +1,28 @@
+E15 POWER ANALYSIS (simulation on the real E15 panel; no E15 measure exists yet)
+stock-days 6285 on 1257 trading days, tickers ['AAPL', 'AMZN', 'GOOGL', 'MSFT', 'TSLA']; controls-only in-sample R² 0.5300; earnings reaction rows today 100, next day 100
+2000 simulations per cell; ΔR² = what the TRUE disagreement adds; the test uses the noisy measure
+
+size check (no effect, α 0.05): 0.047
+
+== H1: power (two-sided)
+  reliability            0.0005   0.0010   0.0020   0.0030   0.0050   0.0075   0.0100   ← ΔR² of the true signal
+  r 1.00 (no error), α 0.05   0.72     0.97     1.00     1.00     1.00     1.00     1.00
+  r 1.00 (no error), α 0.025   0.62     0.92     1.00     1.00     1.00     1.00     1.00
+  r 0.83 (v2), α 0.05      0.63     0.92     1.00     1.00     1.00     1.00     1.00
+  r 0.83 (v2), α 0.025     0.55     0.87     0.99     1.00     1.00     1.00     1.00
+  r 0.58 (v1), α 0.05      0.54     0.81     0.96     1.00     1.00     1.00     1.00
+  r 0.58 (v1), α 0.025     0.39     0.71     0.96     0.99     1.00     1.00     1.00
+  α 0.025 = the stricter Holm step when v1 and v2 are tested together
+
+== Analytic minimum detectable ΔR² of the TRUE signal at 80% power (OLS; observed ΔR² ≈ r × true)
+  r 1.00  α 0.05   ΔR² 0.0006
+  r 1.00  α 0.025  ΔR² 0.0007
+  r 0.83  α 0.05   ΔR² 0.0007
+  r 0.83  α 0.025  ΔR² 0.0009
+  r 0.58  α 0.05   ΔR² 0.0010
+  r 0.58  α 0.025  ΔR² 0.0012
+
+== H2a: debate beyond no-debate (both in the regression; y depends on the debate measure only)
+  ρ = 0.68 between the two measures (E13 observed); r = reliability of the debate measure
+  r 0.83: ΔR² 0.001: 0.69  ΔR² 0.002: 0.94  ΔR² 0.003: 0.99  ΔR² 0.005: 1.00
+  r 0.58: ΔR² 0.001: 0.54  ΔR² 0.002: 0.81  ΔR² 0.003: 0.96  ΔR² 0.005: 1.00

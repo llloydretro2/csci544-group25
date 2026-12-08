@@ -1,0 +1,64 @@
+DRY RUN — TARGETS SHUFFLED WITHIN TICKER; NOT A RESULT
+model qwen2.5-14b-instruct-q4_K_M: 49923 tweets, LLM stance tweets 5386 (11%); all scored: False
+stock-days 856; median stance tweets/day 4; days with none 64
+Side agreement on LLM stance tweets: debate vs single 96.5%, debate vs persona 96.6%
+
+== PRIMARY: full-sample predictive regression, AF (between-tweet disagreement), next-day log volatility
+y = next-day log volatility  (n = 856 stock-days, day-clustered SE)
+  controls only: in-sample R² 0.3610
+  arm         coef    (se)      t       p  p Holm  ΔR² in-sample
+  debate    0.0067 (0.0155)   0.44   0.663   1.000         0.0001
+  single    0.0037 (0.0157)   0.24   0.813   1.000         0.0000
+  persona   0.0090 (0.0158)   0.57   0.571   1.000         0.0003
+  finbert   0.0035 (0.0164)   0.21   0.834   1.000         0.0000
+  debate + single together: debate t = 0.37, single t = -0.15
+
+== SECONDARY 1: rolling monthly forecast (fit on all earlier months, first 4 months training only)
+  debate   n  626  R² base 0.3181 → +AF 0.3165  ΔMSE -0.00043 [-0.00090, +0.00001]
+  single   n  626  R² base 0.3181 → +AF 0.3145  ΔMSE -0.00100 [-0.00186, -0.00022]
+  persona  n  626  R² base 0.3181 → +AF 0.3152  ΔMSE -0.00080 [-0.00181, +0.00005]
+  finbert  n  626  R² base 0.3181 → +AF 0.3161  ΔMSE -0.00056 [-0.00138, +0.00021]
+== SECONDARY 2: first version's 70/30 split
+  debate   test n 194  R² 0.3325 → 0.3328  (Δ +0.0003)
+  single   test n 194  R² 0.3325 → 0.3323  (Δ -0.0002)
+  persona  test n 194  R² 0.3325 → 0.3331  (Δ +0.0007)
+  finbert  test n 194  R² 0.3325 → 0.3324  (Δ -0.0001)
+
+== ROBUSTNESS (full-sample coefficient t-values, next-day log volatility)
+  variant                              debate   single  persona  finbert
+  AF, all days (primary)                 0.44     0.24     0.57     0.21
+  AF shrunk, Beta(1,1)                   0.58     0.01     0.54    -0.29
+  AF pooled over 3 days                  0.64     0.84     0.59    -0.51
+  AF, days with >= 5 stance tweets       1.34     0.76     1.36     0.08
+  AF, without TSLA                       0.08    -0.08     0.15     0.10
+  AF, controlling for bullishness B      0.93     0.52     0.83    -0.05
+  std of c (LLM arms)                    0.15    -0.22     0.25       —
+  per ticker (AF_debate t):  AAPL 0.54  AMD -1.28  AMZN -0.21  META 0.84  NIO -1.04  TSLA 0.67
+
+== SECONDARY MEASURE: log(1 + bearish stance tweets), next-day log volatility
+y = next-day log volatility  (n = 856 stock-days, day-clustered SE)
+  controls only: in-sample R² 0.3610
+  arm         coef    (se)      t       p  p Holm  ΔR² in-sample
+  debate    0.0028 (0.0160)   0.17   0.862   1.000         0.0000
+  single    0.0014 (0.0161)   0.09   0.930   1.000         0.0000
+  persona   0.0075 (0.0163)   0.46   0.644   1.000         0.0002
+  finbert  -0.0583 (0.0308)  -1.89   0.058   0.233         0.0023
+  debate + single together: debate t = 0.17, single t = -0.08
+
+== SECONDARY TARGETS
+y = next-day log volume  (n = 856 stock-days, day-clustered SE)
+  controls only: in-sample R² 0.4366
+  arm         coef    (se)      t       p  p Holm  ΔR² in-sample
+  debate    0.0262 (0.0144)   1.82   0.069   0.274         0.0026
+  single    0.0194 (0.0136)   1.43   0.153   0.445         0.0015
+  persona   0.0201 (0.0139)   1.45   0.148   0.445         0.0016
+  finbert  -0.0060 (0.0154)  -0.39   0.699   0.699         0.0001
+  debate + single together: debate t = 1.33, single t = -0.15
+y = mean log volatility over the next 5 days  (n = 856 stock-days, day-clustered SE)
+  controls only: in-sample R² 0.5438
+  arm         coef    (se)      t       p  p Holm  ΔR² in-sample
+  debate   -0.0097 (0.0117)  -0.83   0.407   1.000         0.0004
+  single   -0.0050 (0.0110)  -0.45   0.650   1.000         0.0001
+  persona  -0.0003 (0.0110)  -0.02   0.982   1.000         0.0000
+  finbert   0.0047 (0.0122)   0.39   0.697   1.000         0.0001
+  debate + single together: debate t = -0.76, single t = 0.37

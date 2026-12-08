@@ -1,0 +1,6 @@
+days.jsonl sha256 a367435197367efbef9e95e3b7b60b5a2a798fd89113348afc73e0b6540d675c
+server models: ['qwen2.5:14b-instruct-q4_K_M', 'qwen2.5:7b-instruct-q8_0']
+20 records, 0 done, 20 to go (prompt hash 68e6378239b605f1)
+  20/20  1.8 min  (5.3 s/stock-day)
+finished after 1.8 min
+calls 200 | prompt tokens 227928 | completion tokens 5788 | longest prompt 2184

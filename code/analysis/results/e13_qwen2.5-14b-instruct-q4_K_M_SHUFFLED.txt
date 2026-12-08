@@ -1,0 +1,47 @@
+DRY RUN — TARGETS SHUFFLED WITHIN TICKER; NOT A RESULT
+run 2026-10-21-e13-day-qwen2.5-14b-instruct-q4_K_M; prompt hash 68e6378239b605f1 (frozen: 68e6378239b605f1); all records scored: True
+stock-days 1249 (>= 5 tweets), of which 856 with >= 10; earnings reaction rows: today 23, next day 23
+
+== H1 PRIMARY: SPLIT_debate_abn → next-day log volatility (controls + LEAN_debate), 1,249 stock-days
+  coef +0.0064 (se 0.0141)  95% CI [-0.0212, +0.0339]  t  0.45  p 0.651  ΔR² 0.0001  (n 1249, controls-only R² 0.4032)
+
+== H1 SECONDARY (one family, Holm across 5)
+  SPLIT_plain_abn  (1,249 days) coef -0.0039 (se 0.0142)  95% CI [-0.0317, +0.0239]  t -0.27  p 0.784  p Holm 1.000  ΔR² 0.0000  (n 1249, controls-only R² 0.4024)
+  SD_debate_abn  (856 days)    coef +0.0061 (se 0.0178)  95% CI [-0.0287, +0.0409]  t  0.34  p 0.731  p Holm 1.000  ΔR² 0.0001  (n 856, controls-only R² 0.3901)
+  SD_single_abn  (856 days)    coef -0.0072 (se 0.0168)  95% CI [-0.0401, +0.0258]  t -0.43  p 0.670  p Holm 1.000  ΔR² 0.0001  (n 856, controls-only R² 0.3909)
+  SD_persona_abn  (856 days)   coef -0.0041 (se 0.0168)  95% CI [-0.0371, +0.0288]  t -0.24  p 0.807  p Holm 1.000  ΔR² 0.0000  (n 856, controls-only R² 0.3918)
+  SD_finbert_abn  (856 days)   coef -0.0251 (se 0.0151)  95% CI [-0.0548, +0.0045]  t -1.66  p 0.097  p Holm 0.483  ΔR² 0.0021  (n 856, controls-only R² 0.3897)
+
+== H1 OUT OF SAMPLE: rolling monthly forecast (fit on all earlier months; first 4 months training only)
+  debate  n 912  R² 0.3696 → 0.3688  MSE gain -0.00025 [-0.00059, +0.00006]  (positive = the measure helps)
+  plain   n 912  R² 0.3687 → 0.3674  MSE gain -0.00038 [-0.00086, +0.00006]  (positive = the measure helps)
+
+== H2a PRIMARY: debate and no-debate together (controls + both LEANs), 1,249 stock-days
+  β₁ debate beyond no-debate (H2a)   coef +0.0076 (se 0.0149)  t  0.51  p 0.610  (n 1249)
+  β₂ no-debate beyond debate         coef -0.0059 (se 0.0144)  t -0.41  p 0.684  (n 1249)
+== H2b: rolling forecasts, debate model vs no-debate model (Diebold–Mariano, Newey–West 5 lags)
+  mean daily loss difference (no-debate − debate) +0.00032  DM  0.51  p 0.611  (188 days)
+
+== ROBUSTNESS (t-values; H1 = SPLIT_debate_abn alone, H2a = β₁ with no-debate in the model)
+  variant                                  H1    H2a
+  level instead of abnormal              0.19   0.49
+  >= 10 tweets (856 days, as E11)        0.28   0.12
+  day fixed effects instead of VIX       0.88   0.95
+  without earnings-reaction rows         0.70   0.72
+  without TSLA                           0.24   0.23
+  without the LEAN control              -0.21
+  per ticker (H1 t):  AAPL 0.62  AMD 0.34  AMZN -0.15  META 0.33  NIO -0.72  TSLA 0.60
+
+== SECONDARY TARGETS
+  next-day log volume              debate  coef +0.0024 (se 0.0099)  95% CI [-0.0171, +0.0219]  t  0.24  p 0.810  ΔR² 0.0000  (n 1249, controls-only R² 0.4770)
+  next-day log volume              plain   coef +0.0013 (se 0.0121)  95% CI [-0.0225, +0.0251]  t  0.11  p 0.914  ΔR² 0.0000  (n 1249, controls-only R² 0.4769)
+  mean log volatility, next 5 days debate  coef -0.0120 (se 0.0088)  95% CI [-0.0293, +0.0053]  t -1.36  p 0.174  ΔR² 0.0006  (n 1249, controls-only R² 0.5660)
+  mean log volatility, next 5 days plain   coef +0.0002 (se 0.0100)  95% CI [-0.0194, +0.0197]  t  0.02  p 0.988  ΔR² 0.0000  (n 1249, controls-only R² 0.5661)
+
+== MEASUREMENT RELIABILITY (no outcome involved)
+  order: SPLIT debate bull-first vs bear-first 0.88; plain oldest-first vs newest-first 0.83
+         LEAN debate 0.97; plain 0.92
+  second tweet sample (100 days): SPLIT debate 0.58, plain 0.63
+  SPLIT debate vs plain 0.68 (ρ that drives H2a power); SPLIT vs |LEAN|: debate -0.49, plain -0.32
+  a side concedes no support: bull 16.4%, bear 59.4%; mean SPLIT debate when one concedes 0.138 vs not 0.407
+  parse failures: debate_split_bullfirst 0, debate_split_bearfirst 0, debate_lean_bullfirst 0, debate_lean_bearfirst 0, plain_split_fwd 0, plain_split_rev 0, plain_lean_fwd 0, plain_lean_rev 0

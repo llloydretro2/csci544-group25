@@ -1,0 +1,15 @@
+406 of 480 tweets scored, 60 of 60 stock-days (30 high, 30 low); model says the tweet takes a view: 15%
+
+measure          mean high  mean low   r_rb  p (MWU)   ρ vs resid      p  n
+D_debate             0.497     0.467   0.09    0.559         0.00  0.979  60
+D_debate_avg         0.560     0.579  -0.05    0.762        -0.11  0.404  60
+D_debate_view        0.297     0.226   0.10    0.628         0.12  0.510  35
+D_debate_avg_view     0.410     0.297   0.28    0.159         0.23  0.190  35
+D_single             0.497     0.518  -0.03    0.848        -0.08  0.533  60
+D_single_view        0.227     0.256  -0.11    0.594        -0.05  0.790  35
+FinBERT_D_prob       0.401     0.426  -0.19    0.201        -0.04  0.770  60
+FinBERT_D_op         0.101     0.098  -0.01    0.944        -0.05  0.718  58
+view_share           0.155     0.142   0.02    0.908         0.07  0.613  60
+
+r_rb = rank-biserial correlation: +1 means every high-surprise day scores above every low-surprise day.
+With 30 vs 30, only fairly large effects (|r_rb| ≳ 0.3) reach p < .05; a null here does not rule out a small effect.

@@ -1,0 +1,20 @@
+Panel: 1518 stock-days, 2021-09-30 … 2022-09-30; train < 2022-06-14 ≤ test
+Text universe (≥ 10 kept tweets): 856 stock-days (train 662, test 194)
+Target: log of next-day Parkinson volatility. R² on the test set uses the test-set mean as reference.
+
+TEXT UNIVERSE (where disagreement is measurable)
+  model                                                R² train  R² test  MSE test
+  B0  ticker FE + log σ_t                                 0.492    0.429    0.1249
+  B1  + log VIX + log(1+tweets)   (10/14 baseline)        0.544    0.438    0.1228
+  B2  + HAR weekly & monthly                              0.562    0.495    0.1104
+
+ALL STOCK-DAYS
+  model                                                R² train  R² test  MSE test
+  B0  ticker FE + log σ_t                                 0.522    0.374    0.1172
+  B1  + log VIX + log(1+tweets)   (10/14 baseline)        0.573    0.404    0.1117
+  B2  + HAR weekly & monthly                              0.587    0.458    0.1016
+
+B1 coefficients (text universe, train), day-clustered SE:
+  lvol     0.307  (se 0.053)
+  lvix     0.619  (se 0.104)
+  ln_n     0.034  (se 0.037)

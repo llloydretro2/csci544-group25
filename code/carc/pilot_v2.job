@@ -1,0 +1,44 @@
+#!/bin/bash -l
+# Pilot v2 for Direction 2: 500 tweets, 1–7 ratings, persona arm (see pilot_v2.py).
+#
+#   sbatch pilot_v2.job                               → Qwen2.5-7B-Instruct
+#   sbatch pilot_v2.job Qwen/Qwen2.5-14B-Instruct     → 14B (about 30 GB of weights, downloaded on first run)
+#
+# Uses the debug partition (1 h limit) because the gpu partition queue was long on 10/14;
+# 500 tweets × 10 calls should need about 2 minutes of generation for 7B (v1: 450 calls in 11 s).
+# Same GPU rule as pilot.job: CUDA 13 PyTorch needs A40 / L40S / A100, never a bare gpu:1.
+# `#!/bin/bash -l` (login shell) so `module` exists even when sbatch is called from a non-interactive ssh;
+# the 10/18 submissions without it failed at once with "module: command not found".
+
+#SBATCH --job-name=pilot_v2
+#SBATCH --account=xiangren_1987
+#SBATCH --partition=debug
+#SBATCH --gres=gpu:1
+#SBATCH --constraint=a40|l40s|a100
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=48G
+#SBATCH --time=01:00:00
+#SBATCH --output=pilot_v2-%j.out
+
+set -euo pipefail
+
+MODEL=${1:-Qwen/Qwen2.5-7B-Instruct}
+TAG=$(basename "$MODEL")
+
+module purge
+module load conda
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate vllm
+
+export HF_HOME=/scratch1/$USER/.cache/huggingface
+export VLLM_USE_FLASHINFER_SAMPLER=0
+OUT=/scratch1/$USER/csci544/pilot_v2/$TAG
+mkdir -p "$OUT"
+
+nvidia-smi --query-gpu=name,memory.total --format=csv
+python "$HOME/csci544/pilot_v2.py" \
+    --model "$MODEL" \
+    --sample "$HOME/csci544/v2_sample.csv" \
+    --out "$OUT"

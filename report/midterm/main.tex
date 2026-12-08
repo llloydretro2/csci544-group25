@@ -1,0 +1,102 @@
+% Midterm report, CSCI 544 Group 25 — built from the team's Google Doc (2026-10-27).
+% Prose from the team's text, revised by Haosen on 2026-10-27 (Claude handled LaTeX formatting and references).
+\documentclass[10pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{amsmath}
+\usepackage{newunicodechar}
+\newunicodechar{²}{\textsuperscript{2}}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\title{Debating Sentiment, Forecasting Stocks: An Agentic LLM Pipeline for Price and Volatility Prediction}
+\author{Mike Arguelles \and Haosen Cao \and Kevin Kuo \and Will Liao \and Nikita Shenoy \and Mario Vigil \\
+  CSCI 544 Group 25, University of Southern California}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+The objective of our project is to find out if disagreement about a stock among people on social media can tell us how much the price of that stock will swing the next day. A simple way to find out would be to prompt an LLM once. However, the way an LLM responds depends on various factors. Therefore, we want to see if having a debate between two AI agents, judged by a third, measures the disagreement better than just prompting an LLM or AI once. One agent would argue “bullish”, meaning expecting growth, while the other would argue “bearish”, meaning a negative outlook. Volatility is a crucial factor in risk management. How much prices will move is extremely important to traders, risk managers, and others in finance. Sentiment from tweets shows weak predictability of the direction in which a stock will swing \citep{lachanski2017}. However, even if you can’t predict which way a stock will move, knowing how much it may move can make a difference. Finance research suggests disagreement amongst investors is linked to how much a stock might swing \citep{antweiler2004}. If this study is successful and the findings are positive, then this would be an easy, cheap way to predict stock price volatility using just social media texts. Essentially, it could function as an early risk signal for investors and traders. It would also provide evidence as to whether agentic debate provides more information as compared to a single prompt to an AI or independent sampling. In order to study the measurement aspect of this project, we intend to test a few different methods, including single agent prompting and using different personas for the same model. We are going to compare debate with human annotators' judgement, and whichever method (debate, direct call, persona) matches the human annotator is better (RQ1). For the prediction portion of this project, we will be studying whether the disagreement can actually predict the volatility of the next day beyond just the previous data and “VIX”, or fear index as it is widely known (RQ2). Predicting price direction was initially the main goal, but we shifted our focus to measuring investor disagreement and predicting next-day volatility. We also consider trading volume as a secondary outcome. Our main goal is to test whether multi-agent debate provides useful information beyond simpler sentiment methods.
+
+\section{Related Work}
+\citet{bollen2011} represents an early effort to link public sentiment found in social media to the stock market, specifically the Dow Jones Industrial Average (DJIA). In their 2011 study, 6 different mood dimensions were extracted from tweets. In this paper, the score for “calm” in a neural network forecasting model was found to have 87.6\% accuracy when tracking direction, up or down, of the DJIA. This key finding provides the basis for the exploration of sentiment analysis in social media as a signal in stock market prediction. There is substantiating evidence that investor sentiment affects the optimal pricing of assets. A study of news and public moods found that sentiments in web media caused investors' emotions to fluctuate and intervene in their decision making \citep{li2014}. A study of pre-IPO social-media enthusiasm found that firms receiving above-median investor enthusiasm experienced lower average long-run return (-8.22\%) \citep{vamossy2025}.
+
+Sentiment analysis (SA) in finance has been around since 1933 when Alfred Cowles would classify Wall Street Journal articles by Hamilton as bearish, bullish or uncertain by hand \citep{cowles1933}. The methodologies for SA in finance have evolved since then. \citet{sohangir2018} published their work on social media and neural networks in finance. \citet{ke2019} developed a methodology to learn sentiments from news articles. The supervised learning model was trained on data by bifurcating between articles for stocks that performed well versus stocks that performed poorly. The same year BERT-based SA with FinBERT was found to outperform LSTM models in financial SA tasks \citep{araci2019}. In 2020, OpenAI reported benchmarks of their GPT-3 model for various tasks \citep{brown2020}. Features like few-shot learning showed that you could arrive at a high-level performance without rigorous tuning and feature engineering required in traditional SA. Our method does not require such fine-tuning; instead, we rely on prompts.
+
+The main findings for \citet{bollen2011} were that there is a discernable relationship between public mood and DJIA. However, the tweets and underlying the sentiments used in this study were not made specific to the United States. Therefore, sentiment insights from this data represent a very broad textual representation of mood. Additionally, other authors have failed to replicate these results \citep{lachanski2017}. However, \citet{kirtac2024} showed improved accuracy for stock price prediction models using LLMs and daily financial news sentiments. One of the results indicated an accuracy of 0.725 for the BERT model vs 0.501 compared to the lexical method Loughran-McDonald \citep{kirtac2024}. However, combining SA with stock prediction depends on which textual data we use and which market feature we predict. \citet{chen2014} show that information shared by users of the social media platform Seeking Alpha can be used to predict the returns of individual stocks. A comparison of SA in Seeking Alpha's posts and Wall Street Journal articles found that Seeking Alpha's sentiments are a better predictor of stock returns than Wall Street Journal articles \citep{lachana2025}. \citet{bhagwat2026} by using personas of news related sentiment found that LLM measured disagreement can be used to predict trading volume. Thus, we have some evidence that social media is useful in predicting individual stock returns, and corroborating evidence that this sentiment can predict volume. Separately, \citet{wang2026} used bullish, neutral and bearish LLM agents to label investor comments on Chinese stocks. They found that disagreement across these stances predicts higher trading volume, while disagreement within a stance predicts lower volume. \citet{checkley2017} found that volatility and volume were more predictable from sentiment than returns. \citet{choi2025} in \emph{Debate or Vote} found that the accuracy gains usually credited to multi-agent debate come mostly from majority voting rather than from the discussion itself. This directly challenges our approach, so we compare the debate against independent answers from the same model: a single call and three investor personas. \citet{antweiler2004} utilized bullish posts and bearish posts on message boards to measure investor disagreement and found that disagreement predicts volatility and trading volume. The two LLM studies closest to ours, \citet{bhagwat2026} and \citet{wang2026}, both have multiple agents with different personas or stances answer independently and measure the disagreement among their answers. They predict trading volume, but they do not test volatility or validate their measures against human judgments. Our study differs in that bullish and bearish agents debate the same post and a judge reads both arguments; we use the resulting disagreement to predict next-day volatility and validate the measure with human annotations.
+
+\section{Data}
+In order to conduct our study, we will be using the Stock Tweets for Sentiment Analysis and Prediction dataset from Kaggle. This dataset contains 80,793 tweets with 25 tickers (abbreviations for companies), ranging from September 30th, 2021, to September 29th, 2022. The price data for the stocks (opening price, closing price, etc.) come from the corresponding yfinance set, which ranges from August 2nd, 2021, to October 28th, 2022. From the raw data, the number of tweets comes down to 53,356 after multiple cleaning steps, which includes limiting the data to 6 usable tickers (Tesla, Apple, Amazon, Nio, Meta, and AMD), dropping duplicates by several criteria, and fixing tweets with issues such as HTML entities. Many tweets were found to be identical copies of each other, such as the MSFT tweets being an exact copy of the AMZN tweets. Other tweets, like Ford’s tweets, barely mentioned the company, with only 7\% being about Ford. Due to reasons such as these, the data we are using is limited to the 6 companies mentioned above. We find that there are 856 stock-days with at least 10 kept tweets, with Tesla dominating the number of kept tweets per ticker. Using this data and the Parkinson estimator \citep{parkinson1980}, $\sigma = \sqrt{(\ln(H/L))^2 / (4\ln 2)}$, where $H$ and $L$ are the day's high and low prices,
+our goal is to predict the next-day log volatility, with a secondary goal of next-day log volume. In order to do this, we use a chronological 70--30 split by trading day. The first 70\% of the trading days are used for fitting, with the other 30\% held out for predicting. Numerically, this is 662 stock-days for fitting and 194 for prediction, since the number of qualifying stocks varies across trading days.
+
+\section{Method}
+We propose a multi-agent debate framework to measure investor disagreement from financial tweets and evaluate its ability to predict next-day stock volatility. Our pipeline consists of five stages: stance detection, bull–bear argument generation, LLM-based judgment, disagreement aggregation, and volatility prediction.
+
+\paragraph{Stance Detection and Debate.} For each tweet, we first determine whether the author explicitly or implicitly expresses a bullish or bearish view. Tweets without a clear directional stance are excluded, as neutral content can artificially inflate disagreement scores. For each retained tweet, two agents generate opposing arguments based only on the original text. The bull agent presents the strongest bullish interpretation, while the bear agent presents the strongest bearish interpretation, with each response limited to three sentences. A separate judge then evaluates the tweet and both arguments, assigning a bullish probability $c$ between 0 and 1. To address the position bias observed in preliminary experiments, the judge evaluates both argument orders, and the two probability estimates are averaged.
+
+\paragraph{Disagreement Measurement.} We initially measure tweet-level ambiguity using:
+\begin{equation}
+  d_i = 1 - \lvert 2c_i - 1 \rvert
+\end{equation}
+where $c_i$ is the judge's bullish probability for tweet $i$. A value of 1 represents maximum ambiguity, while 0 indicates a strongly one-sided judgment. However, this measure captures uncertainty within individual tweets rather than disagreement between investors. We therefore use a daily disagreement index based on the distribution of bullish and bearish tweets, following \citet{antweiler2004}:
+\begin{align}
+  B_t &= \frac{n_{\mathrm{bull},t} - n_{\mathrm{bear},t}}{n_{\mathrm{bull},t} + n_{\mathrm{bear},t}}\\
+  D_t &= \sqrt{1 - B_t^2}
+\end{align}
+Here, $n_{\mathrm{bull},t}$ and $n_{\mathrm{bear},t}$ represent the numbers of bullish and bearish tweets for stock-day $t$. For each retained tweet, we classify the judge's averaged bullish probability $c_i$ as bullish if it is above 0.5 and bearish if it is below 0.5; tweets with $c_i = 0.5$ are not counted. We then aggregate these labels by stock and trading day to calculate the disagreement score. Higher $D_t$ indicates more balanced opposing views, while lower values indicate stronger consensus.
+
+\paragraph{Baselines and Prediction.} We compare the debate framework against a single LLM call, three investor personas (retail trader, long-term investor, and risk analyst), and FinBERT. All LLM approaches use the same underlying model, with Qwen2.5-14B-Instruct (4-bit) as the primary model and Qwen2.5-7B-Instruct (8-bit) for comparison. Models run locally without paid APIs. We then add the daily disagreement score to a volatility regression baseline containing ticker fixed effects, current log volatility, 5- and 22-day average log volatility, log VIX, and log-transformed tweet count.
+
+Our main contribution is evaluating whether structured debate improves investor-disagreement measurement over independent LLM responses, while addressing neutral tweets and judge position bias. The resulting scores will be validated against human annotations and tested for their additional predictive value beyond market-based features.
+
+\section{Experiments, Hypotheses and Evaluation}
+\paragraph{Disagreement measurement (RQ1).}
+Our first hypothesis is that debate-generated sentiment results will correspond more closely with human annotators' judgments than sentiment results from single LLM calls and investor personas. To evaluate this, tweets will be classified as bullish, bearish, or neutral by a minimum of 3 human annotators. Our team will compare each prediction against the human label to measure classification accuracy. We’ll also use Spearman’s rank correlation coefficient to measure how closely the model-generated disagreement corresponds to the human annotators. Fleiss's kappa will be used to quantify agreement among the human annotators in order to provide context to rate model performance.
+
+\paragraph{Volatility Prediction (RQ2).}
+Our second hypothesis is that adding debate-driven disagreement to the baseline improves the prediction of next-day volatility. We evaluate this by adding the daily disagreement score to our regression baseline, which includes ticker fixed effects, today’s log volatility, 5- and 22-day mean log volatility, log VIX, and log(1+tweet count). We used a 70/30 train-test split, training our model on the earlier 70\% of trading days, and evaluating model performance against the later trading days, which represent the 30\% test set. (662 stock-days for training and 194 for testing.) Performance is evaluated using the test set $R^2$ and Mean Squared Error. With this, we’ll compare changes in the prediction error and calculate 95\% confidence intervals using day-block-bootstrap.
+
+\paragraph{Additional Evaluation.}
+We plan to estimate an upper-bound, disagreement-based prediction using human annotations, and also assess robustness. We plan to do these by analyzing each stock separately, restricting to “stance-rich” days, and excluding Tesla. Tesla will be excluded from this because of how it skews the data in this dataset ($\sim$37k tweets out of $\sim$53k tweets).
+
+\section{Preliminary Results}
+Preliminary results indicate that historical market volatility is the strongest predictor of next-day log volatility. Held-out R² increased from 0.429 using current volatility alone to 0.495 after incorporating VIX, tweet volume, and historical volatility measures.  FinBERT sentiment disagreement provided marginal improvement with model R² of 0.503, and a negative coefficient score which was contrary to expectations. Initial experiments with 7B and 14B LLMs demonstrated that agentic debate produces a broader distribution of sentiment scores and can reverse initial sentiment assessments in 24\% and 17\% of tweets in a 500-tweet pilot, respectively. The 14B model exhibited greater stability, with a rank correlation of 0.93 when argument order was reversed, compared with 0.80 for the 7B model. However, the initial evaluation across 24,421 tweets found no improvement in out-of-sample volatility or trading-volume prediction, with the 14B debate model's tweet-level measure ($d_i$) achieving an R² of 0.488 compared with the baseline of 0.495. Further analysis suggested that the disagreement measure captured ambiguity within individual tweets rather than disagreement between investors across tweets. Consequently, the primary experiment has been redesigned to measure between-tweet disagreement using approximately 49,900 tweets and the 14B model. These preliminary findings suggest that debate can alter sentiment assessments, but so far, debate-based disagreement has not improved prediction beyond our baseline. FinBERT showed a small improvement, although its disagreement coefficient was negative. The pending human labels and ablations will show which parts of the measure matter.
+
+\section{Milestones}
+\begin{itemize}
+  \item Proposal milestone 1: Lit review, baseline complete, and architecture defined
+  \begin{itemize}\item Progress: Pivoted to volatility prediction, new baseline, new architecture\end{itemize}
+  \item Proposal milestone 2: Implement LLM Price Predictor Technique
+  \begin{itemize}\item Progress: Pivoted to the debate-based disagreement measure described in Section 4\end{itemize}
+\end{itemize}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{1.6cm}p{5.6cm}@{}}
+\toprule
+\textbf{Dates} & \textbf{Updated milestone} \\
+\midrule
+% Oct 20--23 & Redesigned main test completed; results will be reported in the final report. \\
+Oct 28--Nov 7 & Human labels: stance labels for 100 tweets and disagreement ratings for 40 stock-days, each by at least three annotators; inter-annotator agreement and each method's agreement with the human labels (RQ1). \\
+Nov 7--14 & Upper bound (human-measured disagreement in the RQ2 regression) and robustness checks (per ticker, without TSLA, trading volume as a secondary target). \\
+Nov 19--Dec 3 & Final presentation. \\
+Dec 15 & Final report. \\
+\bottomrule
+\end{tabular}
+\caption{Updated milestones for the rest of the semester.}
+\label{tab:milestones}
+\end{table}
+
+\section{Response to Midterm Presentation Feedback}
+Our midterm presentation got an overall score of 4.48 out of 5, with full marks on clarity. However, our discussion on prior work received a 0.92/1, progress 1.77/2, and Q\&A 0.79/1. Moving forward, we will do a deeper dive into prior work on this domain and emphasize them. We have also refined our research objectives and added more concrete explanations in this document. In the Q\&A session, the instructor asked what the 26\% figure in our results represents. The 26\% figure is the rate of disagreement in direction between the debate and single-call predictions of the 4-bit 7B model in an earlier 200-tweet pilot. It measures how often the two methods differ, not whether the debate is more accurate. With the 14B model and only stance-taking tweets, the two methods agree on 96.5\% of tweets. Which method is more accurate will be determined with human annotations, which is RQ1 and the first of our updated milestones (Table~\ref{tab:milestones}). We lost points on related work and novelty in the proposal, and we talked about previous related work and how our study differs in this document to address that feedback. Furthermore, in response to the TA's feedback on Oct 1 and Oct 14, we changed the main target from price direction to next-day volatility (Section 1), stated the baseline, target and evaluation metrics explicitly (Section 5), and added an upper-bound analysis to our milestones (Table~\ref{tab:milestones}).
+
+
+\bibliography{refs}
+
+\end{document}

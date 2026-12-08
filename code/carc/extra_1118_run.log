@@ -1,0 +1,46 @@
+extra hash 820424400d4ab5bd; samples_days.jsonl sha256 a1c5188943f22d2c0a27de51f37fe2790dbc3e05ebcb3923a7866acaa84fc137
+server models: ['qwen2.5:14b-instruct-q4_K_M', 'qwen2.5:7b-instruct-q8_0']
+phase 1: 1200 tweets, 0 done, 1200 to go
+  phase 1 200/1200  1.6 min  (0.49 s/tweet)
+  phase 1 400/1200  2.2 min  (0.34 s/tweet)
+extra hash 820424400d4ab5bd; samples_days.jsonl sha256 a1c5188943f22d2c0a27de51f37fe2790dbc3e05ebcb3923a7866acaa84fc137
+server models: ['qwen2.5:14b-instruct-q4_K_M', 'qwen2.5:7b-instruct-q8_0']
+phase 1: 1200 tweets, 406 done, 794 to go
+  phase 1 606/1200  0.6 min  (0.18 s/tweet)
+  phase 1 806/1200  1.2 min  (0.18 s/tweet)
+  phase 1 1006/1200  1.8 min  (0.18 s/tweet)
+phase 1: finished after 2.4 min
+stance tweets: 148 of 1200 (12%)
+phase 2: 148 tweets, 0 done, 148 to go
+phase 2: finished after 6.8 min
+tweets usage: {'prompt': 442406, 'completion': 32523, 'calls': 3068, 'max_prompt': 448}
+server models: ['qwen2.5:14b-instruct-q4_K_M', 'qwen2.5:7b-instruct-q8_0']
+== 3 new samples (v2 calls)
+600 records, 0 done, 600 to go (prompt hash 68e6378239b605f1)
+  25/600  2.2 min  (5.3 s/stock-day)
+  50/600  4.2 min  (5.0 s/stock-day)
+  75/600  6.1 min  (4.9 s/stock-day)
+  100/600  8.1 min  (4.8 s/stock-day)
+  125/600  10.0 min  (4.8 s/stock-day)
+  150/600  11.9 min  (4.8 s/stock-day)
+  175/600  13.8 min  (4.7 s/stock-day)
+  200/600  15.8 min  (4.7 s/stock-day)
+  225/600  17.6 min  (4.7 s/stock-day)
+  250/600  19.6 min  (4.7 s/stock-day)
+  275/600  21.4 min  (4.7 s/stock-day)
+  300/600  23.4 min  (4.7 s/stock-day)
+  325/600  25.4 min  (4.7 s/stock-day)
+  350/600  27.3 min  (4.7 s/stock-day)
+  375/600  29.2 min  (4.7 s/stock-day)
+  400/600  31.1 min  (4.7 s/stock-day)
+  425/600  33.1 min  (4.7 s/stock-day)
+  450/600  35.1 min  (4.7 s/stock-day)
+  475/600  37.0 min  (4.7 s/stock-day)
+  500/600  38.8 min  (4.7 s/stock-day)
+  525/600  40.7 min  (4.6 s/stock-day)
+  550/600  42.5 min  (4.6 s/stock-day)
+  575/600  44.5 min  (4.6 s/stock-day)
+  600/600  46.4 min  (4.6 s/stock-day)
+finished after 46.4 min
+samples usage: {'prompt': 6088675, 'completion': 171361, 'calls': 4200, 'max_prompt': 2742}
+total 55.6 min

@@ -1,0 +1,22 @@
+e16_days.jsonl sha256 ec347fabb7ba87f4273b0d2fe116a6472d40055d87b8405d66f0ee0280e644c1; E16 hash aa92d6abe017c168
+server models: ['qwen2.5:14b-instruct-q4_K_M', 'qwen2.5:7b-instruct-q8_0']
+== E16 judge variants
+400 records, 0 done, 400 to go (prompt hash 68e6378239b605f1)
+  25/400  0.9 min  (2.1 s/stock-day)
+  50/400  1.7 min  (2.0 s/stock-day)
+  75/400  2.5 min  (2.0 s/stock-day)
+  100/400  3.3 min  (2.0 s/stock-day)
+  125/400  4.2 min  (2.0 s/stock-day)
+  150/400  5.0 min  (2.0 s/stock-day)
+  175/400  5.9 min  (2.0 s/stock-day)
+  200/400  6.7 min  (2.0 s/stock-day)
+  225/400  7.6 min  (2.0 s/stock-day)
+  250/400  8.4 min  (2.0 s/stock-day)
+  275/400  9.3 min  (2.0 s/stock-day)
+  300/400  10.1 min  (2.0 s/stock-day)
+  325/400  10.9 min  (2.0 s/stock-day)
+  350/400  11.8 min  (2.0 s/stock-day)
+  375/400  12.6 min  (2.0 s/stock-day)
+  400/400  13.4 min  (2.0 s/stock-day)
+finished after 13.4 min
+usage: {'prompt': 2736236, 'completion': 19088, 'calls': 2400, 'max_prompt': 2771}

@@ -1,0 +1,49 @@
+model qwen2.5:7b-instruct-q8_0 (Ollama, RTX 4070 Ti) | tweets 500 | generation this session 12.9 min
+calls this session 5500 | prompt tokens 1103660 | completion tokens 87810 | longest prompt 560 tokens (num_ctx 2048)
+
+measure         parsed   mean    std  >=0.5   histogram (0–.2–.4–.6–.8–1)
+d_single           500   0.52   0.31    44%   [58, 165, 65, 52, 160]
+d_single7          500   0.53   0.31    57%   [70, 143, 0, 204, 83]
+d_persona          500   0.47   0.27    40%   [56, 197, 76, 82, 89]
+persona_spread     500   0.07   0.10     0%   [444, 50, 6, 0, 0]
+d_debate           500   0.53   0.26    50%   [16, 217, 22, 87, 158]
+d_debate7          500   0.45   0.24    37%   [44, 272, 0, 152, 32]
+
+How bunched are the answers? (share taken by the single most common value)
+  c_single   distinct values  18 | most common 0.85 = 24%
+  c_debate   distinct values  17 | most common 0.85 = 40%
+  c_single7  distinct values   7 | most common 0.67 = 35%
+  c_debate7  distinct values   6 | most common 0.83 = 50%
+
+Spearman correlation between measures:
+                d_single  d_single7  d_persona  persona_spread  d_debate  d_debate7
+d_single            1.00       0.66       0.80            0.46      0.40       0.48
+d_single7           0.66       1.00       0.60            0.29      0.24       0.47
+d_persona           0.80       0.60       1.00            0.59      0.42       0.49
+persona_spread      0.46       0.29       0.59            1.00      0.35       0.23
+d_debate            0.40       0.24       0.42            0.35      1.00       0.53
+d_debate7           0.48       0.47       0.49            0.23      0.53       1.00
+
+debate (0–100) flips the single call's side on 24% of tweets
+tweets with a view (has_view): 13%
+mean d by has_view (d_debate, d_single):
+          d_debate  d_single
+has_view                    
+False         0.55      0.55
+True          0.39      0.36
+personas disagree on side (not all on one side of 0.5) on 14% of tweets
+
+Per ticker, mean d_debate / mean d_single:
+        d_debate  d_single
+ticker                    
+AAPL        0.57      0.54
+AMD         0.50      0.55
+AMZN        0.54      0.47
+META        0.66      0.57
+NIO         0.43      0.49
+TSLA        0.50      0.52
+
+Argument-order swap (judge 0–100):
+  Spearman c original vs swapped  0.80
+  side flips  8%
+  mean c original / swapped  0.673 / 0.645

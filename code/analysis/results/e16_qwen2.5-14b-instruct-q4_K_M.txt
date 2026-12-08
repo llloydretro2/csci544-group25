@@ -1,0 +1,20 @@
+E16 — DEBATE ABLATION (no prices read). E16 hash aa92d6abe017c168
+200 days × 2 tweet samples; strata {'e16_only': 160, 'h2c_differ': 20, 'h2c_random': 20}
+
+== ① test–retest Spearman, seed 0 vs seed 2 (95% bootstrap over days); difference from `both` (paired)
+  both       0.52 [ 0.41,  0.63]
+  bearonly   0.55 [ 0.44,  0.66]   − both: +0.03 [-0.06, +0.12]
+  bullonly   0.53 [ 0.41,  0.63]   − both: +0.01 [-0.09, +0.11]
+  argsonly   0.58 [ 0.48,  0.67]   − both: +0.06 [-0.05, +0.18]
+  plain      0.79 [ 0.72,  0.84]   − both: +0.27 [+0.16, +0.38]
+== ② agreement with `both` on the same sample (Spearman, both samples pooled)
+  bearonly 0.84  bullonly 0.82  argsonly 0.70  plain 0.62
+== ③ mean SPLIT when the bear concedes no support vs not (bear concedes on 45.0% of samples)
+  both      concedes 0.147  not 0.396  gap +0.249
+  bearonly  concedes 0.158  not 0.256  gap +0.098
+  bullonly  concedes 0.193  not 0.326  gap +0.134
+  argsonly  concedes 0.165  not 0.560  gap +0.395
+  plain     concedes 0.305  not 0.537  gap +0.232
+  parse failures: both 0, bearonly 0, bullonly 0, argsonly 0, plain 0
+
+== ⑤ H2c: no rating files yet (H2C_<initials>.xlsx in annotation/2026-10-23-h2c-40/)
